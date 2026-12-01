@@ -46,7 +46,7 @@ a equação~\eqref{eq:corrente_fase}.
 \end{equation}
 
 Na equação~\eqref{eq:corrente_fase}, $\theta_k$ é o ângulo da tensão da fase $k$, obtido do PLL;
-$\varphi$ é o ângulo de defasagem desejado entre corrente e tensão
+$\varphi$ é o ângulo de defasagem aplicado entre corrente e tensão
 ($\varphi>0$ para corrente atrasada, isto é, carga indutiva);
 $I_{\sub{pk}}$ é a saída do PI de tensão; e $I_{\sub{bias}}$ é a saída do PI de
 equilíbrio do ponto médio.
@@ -54,8 +54,8 @@ equilíbrio do ponto médio.
 Expandindo a primeira parcela de
 \eqref{eq:corrente_fase}, tem-se:
 \begin{equation}
-    A\cos(\theta-\varphi) = \underbrace{I_{\sub{pk}}\cos\theta}_{\text{em fase com } v}
-    + \underbrace{I_{\sub{pk}}\tan\varphi\,\sin\theta}_{\text{em quadratura com } v}.
+    A\cos(\theta_{k}-\varphi) = \underbrace{I_{\sub{pk}}\cos\theta_{k}}_{\text{em fase com } v}
+    + \underbrace{I_{\sub{pk}}\tan\varphi\,\sin\theta_{k}}_{\text{em quadratura com } v}.
     \label{eq:decomp}
 \end{equation}
 
