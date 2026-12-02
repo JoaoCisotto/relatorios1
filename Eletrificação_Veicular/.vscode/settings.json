@@ -1,0 +1,14 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/c:\\Users\\Samsung\\OneDrive\\Documentos\\Relatórios1\\Eletrificação_Veicular\\Main.aux": true,
+        "**/c:\\Users\\Samsung\\OneDrive\\Documentos\\Relatórios1\\Eletrificação_Veicular\\Main.log": true,
+        "**/c:\\Users\\Samsung\\OneDrive\\Documentos\\Relatórios1\\Eletrificação_Veicular\\Main.gz": true,
+        "**/c:\\Users\\Samsung\\OneDrive\\Documentos\\Relatórios1\\Eletrificação_Veicular\\Main.out": true
+    }
+}

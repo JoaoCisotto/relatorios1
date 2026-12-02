@@ -3,7 +3,7 @@
 
 \subsection{Ramos conversores}
 
-Antes de estudar a unidade de geração completa, é fundamental decompô-la em seus ramos, de modo que o comportamento de cada elemento seja compreendido e isolado. O sistema da Figura~\ref{fig:fig:diagrama} é formado por três ramos conversores, cada um composto por uma fonte, um indutor e um par de chaves complementares, os quais se ligam em paralelo ao barramento $C_{dc}$ com a carga $R$. A Tabela~\ref{tab:ramos} resume os ramos e os valores adotados.
+Antes de estudar a unidade de geração completa, é fundamental decompô-la em seus ramos, de modo que o comportamento de cada elemento seja compreendido e isolado. O sistema da Figura~\ref{fig:diagrama} é formado por três ramos conversores, cada um composto por uma fonte, um indutor e um par de chaves complementares, os quais se ligam em paralelo ao barramento $C_{dc}$ com a carga $R$. A Tabela~\ref{tab:ramos} resume os ramos e os valores adotados.
 
 \begin{table}[H]
 \centering
@@ -66,7 +66,7 @@ Caso & Ramos ativos & $R$ [$\Omega$] & Razão cíclica & Controle \\
 \end{equation}
 e as ondulações das correntes dos indutores permanecem as dos casos 1 a 3, pois independem dos demais ramos. A corrente $i_c$ oscila em torno de zero, o que é possível porque a operação é síncrona.
 
-\textbf{Caso 5: malha fechada.} O mesmo circuito do caso 4 é controlado pela dupla malha de PI de corrente e \textit{droop} de tensão projetada na Seção~\ref{sec:desenvolvimento}, e submetido ao degrau de carga de 20~$\Omega$ para 16~$\Omega$ em $t=0{,}1$ s. Para esse caso, o ponto de equilíbrio previsto pelo \textit{droop} é $V_f=395{,}294$ V.
+\textbf{Caso 5: malha fechada.} O mesmo circuito do caso 4 é controlado pela dupla malha de PI de corrente e \textit{droop} de tensão projetada na Seção~\ref{sec:desenvolvimento_droop}, e submetido ao degrau de carga de 20~$\Omega$ para 16~$\Omega$ em $t=0{,}1$ s. Para esse caso, o ponto de equilíbrio previsto pelo \textit{droop} é $V_f=395{,}294$ V.
 
 \subsection{Valores esperados}
 
