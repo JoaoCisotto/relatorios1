@@ -1,7 +1,7 @@
 % Circuitos equivalentes dos oito estados de condução (s_b s_c s_pv).
-% Mesmo arranjo do diagrama do sistema (Figura 1). Compilar com:
+% Mesmo arranjo do diagrama do sistema (Figura 1). Gera um PDF de 2 páginas. Compilar com:
 %   pdflatex fig_oito_estados.tex
-\documentclass[border=2pt]{standalone}
+\documentclass[border=2pt,multi=pagina]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath}
@@ -59,17 +59,27 @@
 \small #4
 \end{tabular}}
 
+% Cada "pagina" vira uma página do PDF (4 estados empilhados, para caber
+% em uma coluna): página 1 = estados (a)-(d), página 2 = estados (e)-(h).
+\newenvironment{pagina}{}{}
+
 \begin{document}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{0pt}
 \renewcommand{\arraystretch}{1.0}
-\begin{tabular}{cc}
-\estado{0}{0}{0}{(a) 000: $Q_1$, $Q_5$, $Q_3$ fechadas} &
+\begin{pagina}
+\begin{tabular}{c}
+\estado{0}{0}{0}{(a) 000: $Q_1$, $Q_5$, $Q_3$ fechadas} \\[6pt]
 \estado{0}{0}{1}{(b) 001: $Q_1$, $Q_5$, $Q_4$ fechadas} \\[6pt]
-\estado{0}{1}{0}{(c) 010: $Q_1$, $Q_6$, $Q_3$ fechadas} &
-\estado{0}{1}{1}{(d) 011: $Q_1$, $Q_6$, $Q_4$ fechadas} \\[6pt]
-\estado{1}{0}{0}{(e) 100: $Q_2$, $Q_5$, $Q_3$ fechadas} &
+\estado{0}{1}{0}{(c) 010: $Q_1$, $Q_6$, $Q_3$ fechadas} \\[6pt]
+\estado{0}{1}{1}{(d) 011: $Q_1$, $Q_6$, $Q_4$ fechadas}
+\end{tabular}
+\end{pagina}
+\begin{pagina}
+\begin{tabular}{c}
+\estado{1}{0}{0}{(e) 100: $Q_2$, $Q_5$, $Q_3$ fechadas} \\[6pt]
 \estado{1}{0}{1}{(f) 101: $Q_2$, $Q_5$, $Q_4$ fechadas} \\[6pt]
-\estado{1}{1}{0}{(g) 110: $Q_2$, $Q_6$, $Q_3$ fechadas} &
+\estado{1}{1}{0}{(g) 110: $Q_2$, $Q_6$, $Q_3$ fechadas} \\[6pt]
 \estado{1}{1}{1}{(h) 111: $Q_2$, $Q_6$, $Q_4$ fechadas}
 \end{tabular}
+\end{pagina}
 \end{document}

@@ -10,6 +10,8 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
 \usepackage{float}
 \usepackage{caption}
 \usepackage{subcaption}
@@ -45,6 +47,10 @@
 % ---------- Numeração de páginas ----------
 \pagestyle{plain}
 
+% Não esticar as colunas até o fim da página (evita espaços em branco
+% entre parágrafos e equações quando há figuras fixas com [H])
+\raggedbottom
+
 \begin{document}
 
 \title{Relatório 1: Eletrificação veicular}
@@ -73,6 +79,7 @@ Eletrificação veicular, Unidade de energia, Controlador DROOP
 \input{Capitulos/implementacao_simulink}
 \input{Capitulos/resultados_implementacao}
 \input{Capitulos/conclusoes}
+\input{Capitulos/anexos}
 
 % \printbibliography   % descomente se houver referências citadas
 
