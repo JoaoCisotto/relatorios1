@@ -1,0 +1,75 @@
+% Circuitos equivalentes dos oito estados de condução (s_b s_c s_pv).
+% Mesmo arranjo do diagrama do sistema (Figura 1). Compilar com:
+%   pdflatex fig_oito_estados.tex
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[american,cute inductors]{circuitikz}
+\usepackage{xcolor}
+
+\definecolor{chaveON}{RGB}{0,0,0}
+\definecolor{chaveOFF}{RGB}{150,150,150}
+
+\ctikzset{bipoles/length=0.85cm}
+
+% Chave ideal de um braço: #1 = 1 (fechada) ou 0 (aberta);
+% #2,#3 = coordenadas de início/fim; #4 = rótulo
+\newcommand{\chave}[4]{%
+  \ifnum#1=1
+    \draw[line width=1pt,color=chaveON] (#2) to[cute closed switch, l=#4, color=chaveON] (#3);
+  \else
+    \draw[color=chaveOFF] (#2) to[cute open switch, l={\color{black}#4}, color=chaveOFF] (#3);
+  \fi}
+
+% \estado{s_b}{s_c}{s_pv}{legenda}
+\newcommand{\estado}[4]{%
+\begin{tabular}{c}
+\begin{circuitikz}[scale=0.82, transform shape, font=\small]
+  % --- coordenadas ---
+  \def\yT{3.2}\def\yM{1.6}\def\yB{0}
+  \def\xR{0}\def\xC{1.5}\def\xVb{2.7}\def\xQb{4.6}
+  \def\xVc{5.7}\def\xQc{7.6}\def\xQp{8.8}\def\xVp{10.7}
+  % --- barramentos ---
+  \draw (\xR,\yT) -- (\xQp,\yT);
+  \draw (\xR,\yB) -- (\xVp,\yB);
+  % --- carga e capacitor do barramento ---
+  \draw (\xR,\yT) to[R, l_=$R$, f>^=$i_R$, *-*] (\xR,\yB);
+  \draw (\xC,\yT) to[C, l_=$C_{dc}$, v^>=$v_{dc}$, *-*] (\xC,\yB);
+  % --- ramo da bateria ---
+  \draw (\xVb,\yB) to[battery1, l=$V_b$, *-] (\xVb,\yM)
+        to[L, l=$L_b$, i_=$i_b$, -*] (\xQb,\yM);
+  \chave{#1}{\xQb,\yB}{\xQb,\yM}{$Q_2$}
+  \chave{\the\numexpr1-#1\relax}{\xQb,\yM}{\xQb,\yT}{$Q_1$}
+  \fill (\xQb,\yB) circle (1.5pt) (\xQb,\yT) circle (1.5pt);
+  % --- ramo do ultracapacitor ---
+  \draw (\xVc,\yB) to[C, l=$v_c$, a=$C$, *-] (\xVc,\yM)
+        to[L, l=$L_c$, i_=$i_c$, -*] (\xQc,\yM);
+  \node[font=\scriptsize] at (\xVc+0.3,\yM-0.45) {$+$};
+  \chave{#2}{\xQc,\yB}{\xQc,\yM}{$Q_6$}
+  \chave{\the\numexpr1-#2\relax}{\xQc,\yM}{\xQc,\yT}{$Q_5$}
+  \fill (\xQc,\yB) circle (1.5pt) (\xQc,\yT) circle (1.5pt);
+  % --- ramo fotovoltaico ---
+  \chave{#3}{\xQp,\yB}{\xQp,\yM}{$Q_4$}
+  \chave{\the\numexpr1-#3\relax}{\xQp,\yM}{\xQp,\yT}{$Q_3$}
+  \fill (\xQp,\yB) circle (1.5pt) (\xQp,\yT) circle (1.5pt);
+  \draw (\xVp,\yB) to[battery1, l_=$V_{pv}$] (\xVp,\yM)
+        to[L, l_=$L_{pv}$, i^>=$i_{pv}$, -*] (\xQp,\yM);
+\end{circuitikz}\\[1pt]
+\small #4
+\end{tabular}}
+
+\begin{document}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{cc}
+\estado{0}{0}{0}{(a) 000: $Q_1$, $Q_5$, $Q_3$ fechadas} &
+\estado{0}{0}{1}{(b) 001: $Q_1$, $Q_5$, $Q_4$ fechadas} \\[6pt]
+\estado{0}{1}{0}{(c) 010: $Q_1$, $Q_6$, $Q_3$ fechadas} &
+\estado{0}{1}{1}{(d) 011: $Q_1$, $Q_6$, $Q_4$ fechadas} \\[6pt]
+\estado{1}{0}{0}{(e) 100: $Q_2$, $Q_5$, $Q_3$ fechadas} &
+\estado{1}{0}{1}{(f) 101: $Q_2$, $Q_5$, $Q_4$ fechadas} \\[6pt]
+\estado{1}{1}{0}{(g) 110: $Q_2$, $Q_6$, $Q_3$ fechadas} &
+\estado{1}{1}{1}{(h) 111: $Q_2$, $Q_6$, $Q_4$ fechadas}
+\end{tabular}
+\end{document}
