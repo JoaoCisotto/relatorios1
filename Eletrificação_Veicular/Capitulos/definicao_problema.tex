@@ -58,7 +58,7 @@ sendo a última igualdade apenas quase-estacionária, pois $v_c$ varia ao longo 
 \Delta i_{L_k}=\frac{V_k\,d_k}{L_k\,f_s}.
 \label{eq:dI}
 \end{equation}
-A Figura~\ref{fig:ondas} apresenta, para três períodos PWM, os comandos das chaves inferiores, as correntes nos indutores e a tensão do barramento obtidos por simulação (ver também as Figuras~\ref{fig:ap_indutores}--\ref{fig:ap_cdc} do Apêndice~A).
+A Figura~\ref{fig:ondas} apresenta, para três períodos PWM, os comandos das chaves inferiores, as correntes nos indutores e a tensão do barramento simulados em malha aberta, em $t=35$ ms, ainda na partida (ver também Figuras~\ref{fig:ap_indutores}--\ref{fig:ap_cdc}).
 
 \subsection{Dimensionamento dos componentes}
 
@@ -159,7 +159,7 @@ com $\mathbf{B}_d$ e $\mathbf{B}_\ell$ dados em \eqref{eq:Bmat}, em que $\hat i_
 
 \subsection{Projeto do controle em dupla malha (PI + \textit{droop})}
 \label{sec:desenvolvimento_droop}
-A estratégia de controle segue o item (e) do enunciado: uma malha interna PI na corrente de cada indutor e uma malha externa de \textit{droop} na tensão do capacitor de saída, conforme a Figura~\ref{fig:blocos}. Na malha interna, mantém-se o \textit{feedforward} da tensão de entrada; não há filtro de demanda.
+A estratégia de controle segue o item (e) do enunciado: uma malha interna PI na corrente de cada indutor e uma malha externa de \textit{droop} na tensão do capacitor de saída, conforme a Figura~\ref{fig:blocos}.
 
 \begin{figure}[!t]
 \centering

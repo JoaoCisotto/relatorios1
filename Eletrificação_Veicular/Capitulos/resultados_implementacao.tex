@@ -93,7 +93,15 @@ em que $\mathbf{C}_v$ seleciona $v_{dc}$. A Figura~\ref{fig:Z} e a Tabela~\ref{t
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\columnwidth]{fig10_impedancia.pdf}
+% A figura original (241 x 229 pt) traz o rótulo "[dB#]" (Ω não renderizado
+% pelo MATLAB); a sobreposição abaixo o substitui por "[dBΩ]".
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=1pt,y=1pt]
+  \node[anchor=south west,inner sep=0] at (0,0) {\includegraphics{fig10_impedancia.pdf}};
+  \fill[white] (0,181.2) rectangle (14.0,212.0);
+  \node[rotate=90,anchor=west,inner sep=0,font=\fontfamily{phv}\fontsize{10}{12}\selectfont]
+    at (7.0,182.2) {[dB$\mathsf{\Omega}$]};
+\end{tikzpicture}}
 \caption{Módulo e fase de $Z_{out}$ com razões cíclicas fixas e com PI + \textit{droop}.}
 \label{fig:Z}
 \end{figure}

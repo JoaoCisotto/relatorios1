@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.1) (preloaded format=pdflatex 2026.10.8)  4 DEC 2026 15:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.1) (preloaded format=pdflatex 2026.10.8)  4 DEC 2026 16:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1368,29 +1368,51 @@ pdf> <./images/fig09_com_controle_sinais.pdf>]
 <./images/fig10_impedancia.pdf, id=341, 241.90375pt x 229.85875pt>
 File: ./images/fig10_impedancia.pdf Graphic file (type pdf)
 <use ./images/fig10_impedancia.pdf>
-Package pdftex.def Info: ./images/fig10_impedancia.pdf  used on input line 96.
-(pdftex.def)             Requested size: 252.0pt x 239.4613pt.
- [8 <./images/fig10_impedancia.pdf>]
-<./images/fig11_autovalores.pdf, id=450, 233.87375pt x 186.6975pt>
+Package pdftex.def Info: ./images/fig10_impedancia.pdf  used on input line 104.
+
+(pdftex.def)             Requested size: 241.90315pt x 229.85817pt.
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 10
+4.
+
+(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
+File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `phv' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
+104.
+
+(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmss.fd
+File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmss' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ [8{C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc} <
+./images/fig10_impedancia.pdf>]
+<./images/fig11_autovalores.pdf, id=452, 233.87375pt x 186.6975pt>
 File: ./images/fig11_autovalores.pdf Graphic file (type pdf)
 <use ./images/fig11_autovalores.pdf>
-Package pdftex.def Info: ./images/fig11_autovalores.pdf  used on input line 123
+Package pdftex.def Info: ./images/fig11_autovalores.pdf  used on input line 131
 .
 (pdftex.def)             Requested size: 252.0pt x 201.17734pt.
 ) (Capitulos/conclusoes.tex) (Capitulos/anexos.tex
-<./images/fig12_indutores_t35ms.pdf, id=451, 247.92625pt x 298.11375pt>
+<./images/fig12_indutores_t35ms.pdf, id=453, 247.92625pt x 298.11375pt>
 File: ./images/fig12_indutores_t35ms.pdf Graphic file (type pdf)
 <use ./images/fig12_indutores_t35ms.pdf>
 Package pdftex.def Info: ./images/fig12_indutores_t35ms.pdf  used on input line
  31.
 (pdftex.def)             Requested size: 252.0pt x 303.01666pt.
-<./images/fig13_ultracap_t35ms.pdf, id=452, 244.915pt x 298.11375pt>
+<./images/fig13_ultracap_t35ms.pdf, id=454, 244.915pt x 298.11375pt>
 File: ./images/fig13_ultracap_t35ms.pdf Graphic file (type pdf)
 <use ./images/fig13_ultracap_t35ms.pdf>
 Package pdftex.def Info: ./images/fig13_ultracap_t35ms.pdf  used on input line 
 38.
 (pdftex.def)             Requested size: 252.0pt x 306.74672pt.
-<./images/fig14_Cdc_t35ms.pdf, id=453, 247.92625pt x 242.9075pt>
+<./images/fig14_Cdc_t35ms.pdf, id=455, 247.92625pt x 242.9075pt>
 File: ./images/fig14_Cdc_t35ms.pdf Graphic file (type pdf)
 <use ./images/fig14_Cdc_t35ms.pdf>
 Package pdftex.def Info: ./images/fig14_Cdc_t35ms.pdf  used on input line 45.
@@ -1421,11 +1443,11 @@ Package logreq Info: Writing requests to 'Main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 30244 strings out of 467866
- 594570 string characters out of 5418325
+ 30376 strings out of 467866
+ 596661 string characters out of 5418325
  1454213 words of memory out of 5000000
- 58369 multiletter control sequences out of 15000+600000
- 852795 words of font info for 289 fonts, out of 8000000 for 9000
+ 58465 multiletter control sequences out of 15000+600000
+ 873204 words of font info for 309 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,12n,94p,1794b,1601s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
@@ -1451,15 +1473,17 @@ r/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/vitor/
 AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/vitor/
 AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri7.pfb><C:/Users/vitor/A
 ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/vitor/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/vitor/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/vitor/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy5.pfb><C:/Users/vitor/App
 Data/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/vitor/AppD
 ata/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/vitor/AppDa
 ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/vitor/AppDat
-a/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb>
-Output written on Main.pdf (10 pages, 2174200 bytes).
+a/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/vitor/AppData
+/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb>
+Output written on Main.pdf (10 pages, 2194037 bytes).
 PDF statistics:
- 758 PDF objects out of 1000 (max. 8388607)
+ 769 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 57432 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 70232 words of extra memory for PDF output out of 74296 (max. 10000000)
 
