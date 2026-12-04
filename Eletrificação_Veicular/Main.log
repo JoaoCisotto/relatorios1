@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.1) (preloaded format=pdflatex 2026.10.8)  4 DEC 2026 16:12
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.1) (preloaded format=xelatex 2026.2.13)  4 DEC 2026 17:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -13,17 +13,19 @@ Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
 \@IEEEtrantmpdimenA=\dimen148
 \@IEEEtrantmpdimenB=\dimen149
 \@IEEEtrantmpdimenC=\dimen150
-\@IEEEtrantmpcountA=\count275
-\@IEEEtrantmpcountB=\count276
-\@IEEEtrantmpcountC=\count277
+\@IEEEtrantmpcountA=\count271
+\@IEEEtrantmpcountB=\count272
+\@IEEEtrantmpcountC=\count273
 \@IEEEtrantmptoksA=\toks17
-LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 5
-03.
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
-File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
-)
+LaTeX Font Info:    Trying to load font information for TU+ptm on input line 50
+3.
+LaTeX Font Info:    No file TUptm.fd. on input line 503.
+
+LaTeX Font Warning: Font shape `TU/ptm/m/n' undefined
+(Font)              using `TU/lmr/m/n' instead on input line 503.
+
 -- Using 8.5in x 11in (letter) paper.
--- Using PDF output.
+-- Using DVI output.
 \@IEEEnormalsizeunitybaselineskip=\dimen151
 -- This is a 10 point document.
 LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding ?) o
@@ -31,55 +33,17 @@ n input line 937.
 \CLASSINFOnormalsizebaselineskip=\dimen152
 \CLASSINFOnormalsizeunitybaselineskip=\dimen153
 \IEEEnormaljot=\dimen154
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <5> not available
-(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
 
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <7> not available
-(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Warning: Font shape `TU/ptm/bx/n' undefined
+(Font)              using `TU/ptm/m/n' instead on input line 1090.
 
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8> not available
-(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
 
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <9> not available
-(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Warning: Font shape `TU/ptm/m/it' undefined
+(Font)              using `TU/ptm/m/n' instead on input line 1090.
 
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10> not available
-(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
 
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <11> not available
-(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <12> not available
-(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <17> not available
-(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <20> not available
-(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
-(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+LaTeX Font Warning: Font shape `TU/ptm/bx/it' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 1090.
 
 \IEEEquantizedlength=\dimen155
 \IEEEquantizedlengthdiff=\dimen156
@@ -93,34 +57,37 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
 \IEEEiednormlabelsep=\dimen164
 \IEEEiedmathlabelsep=\dimen165
 \IEEEiedtopsep=\skip49
-\c@section=\count278
-\c@subsection=\count279
-\c@subsubsection=\count280
-\c@paragraph=\count281
-\c@IEEEsubequation=\count282
+\c@section=\count274
+\c@subsection=\count275
+\c@subsubsection=\count276
+\c@paragraph=\count277
+\c@IEEEsubequation=\count278
 \abovecaptionskip=\skip50
 \belowcaptionskip=\skip51
-\c@figure=\count283
-\c@table=\count284
-\@IEEEeqnnumcols=\count285
-\@IEEEeqncolcnt=\count286
-\@IEEEsubeqnnumrollback=\count287
+\c@figure=\count279
+\c@table=\count280
+\@IEEEeqnnumcols=\count281
+\@IEEEeqncolcnt=\count282
+\@IEEEsubeqnnumrollback=\count283
 \@IEEEquantizeheightA=\dimen166
 \@IEEEquantizeheightB=\dimen167
 \@IEEEquantizeheightC=\dimen168
 \@IEEEquantizeprevdepth=\dimen169
-\@IEEEquantizemultiple=\count288
+\@IEEEquantizemultiple=\count284
 \@IEEEquantizeboxA=\box53
 \@IEEEtmpitemindent=\dimen170
 \IEEEPARstartletwidth=\dimen171
-\c@IEEEbiography=\count289
+\c@IEEEbiography=\count285
 \@IEEEtranrubishbin=\box54
 ) (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
 Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks18
 \inpenc@posthook=\toks19
-)
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+) (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen172
 \lightrulewidth=\dimen173
@@ -132,15 +99,14 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \cmidrulesep=\dimen179
 \cmidrulekern=\dimen180
 \defaultaddspace=\dimen181
-\@cmidla=\count290
-\@cmidlb=\count291
+\@cmidla=\count286
+\@cmidlb=\count287
 \@aboverulesep=\dimen182
 \@belowrulesep=\dimen183
-\@thisruleclass=\count292
-\@lastruleclass=\count293
+\@thisruleclass=\count288
+\@lastruleclass=\count289
 \@thisrulewidth=\dimen184
-)
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+) (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
 LaTeX Font Info:    Trying to load font information for T1+ptm on input line 11
 6.
@@ -151,7 +117,7 @@ File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
 Package: babel 2026/01/26 v26.2 The multilingual framework for LuaLaTeX, pdfLaT
 eX and XeLaTeX
-\babel@savecnt=\count294
+\babel@savecnt=\count290
 LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input li
 ne 2078.
 LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input li
@@ -169,9 +135,9 @@ on input line 2111.
 \U@D=\dimen185
 \l@unhyphenated=\language79
 
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/babel\xebabel.def)
 \bbl@readstream=\read2
-\bbl@dirlevel=\count295
+\bbl@dirlevel=\count291
 Package babel Info: Configuration files are deprecated, as
 (babel)             they can break document portability.
 (babel)             Reported on input line 4206.
@@ -235,11 +201,11 @@ Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 )
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count296
+\etb@tempcnta=\count292
 )
 \MT@toks=\toks21
 \MT@tempbox=\box55
-\MT@count=\count297
+\MT@count=\count293
 LaTeX Info: Redefining \noprotrusionifhmode on input line 1087.
 LaTeX Info: Redefining \leftprotrusion on input line 1088.
 \MT@prot@toks=\toks22
@@ -248,14 +214,13 @@ LaTeX Info: Redefining \textls on input line 1449.
 \MT@outer@kern=\dimen186
 LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
-\MT@listname@count=\count298
+\MT@listname@count=\count294
 
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdf
-tex.def
-File: microtype-pdftex.def 2025/07/09 v3.2b Definitions specific to pdftex (RS)
-
-LaTeX Info: Redefining \lsstyle on input line 944.
-LaTeX Info: Redefining \lslig on input line 944.
+(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-xet
+ex.def
+File: microtype-xetex.def 2025/07/09 v3.2b Definitions specific to xetex (RS)
+LaTeX Info: Redefining \lsstyle on input line 443.
+LaTeX Info: Redefining \lslig on input line 451.
 \MT@outer@space=\skip52
 )
 Package microtype Info: Loading configuration file microtype.cfg.
@@ -284,14 +249,14 @@ Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count299
+\inf@bad=\count295
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count300
-\leftroot@=\count301
+\uproot@=\count296
+\leftroot@=\count297
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count302
-\DOTSCASE@=\count303
+\classnum@=\count298
+\DOTSCASE@=\count299
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
@@ -304,20 +269,20 @@ LaTeX Info: Redefining \Bigg on input line 724.
 \big@size=\dimen189
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count304
+\macc@depth=\count300
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count305
+\c@MaxMatrixCols=\count301
 \dotsspace@=\muskip17
-\c@parentequation=\count306
-\dspbrk@lvl=\count307
+\c@parentequation=\count302
+\dspbrk@lvl=\count303
 \tag@help=\toks24
-\row@=\count308
-\column@=\count309
-\maxfields@=\count310
+\row@=\count304
+\column@=\count305
+\maxfields@=\count306
 \andhelp@=\toks25
 \eqnshift@=\dimen190
 \alignsep@=\dimen191
@@ -356,10 +321,10 @@ Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 fg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
-Package graphics Info: Driver file: pdftex.def on input line 106.
+Package graphics Info: Driver file: xetex.def on input line 106.
 
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
-File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\xetex.def
+File: xetex.def 2025/11/01 v5.0p Graphics/color driver for xetex
 ))
 \Gin@req@height=\dimen196
 \Gin@req@width=\dimen197
@@ -369,10 +334,9 @@ Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
-Package xcolor Info: Driver file: pdftex.def on input line 274.
+Package xcolor Info: Driver file: xetex.def on input line 274.
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
-Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
 Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
 Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
@@ -432,34 +396,40 @@ libraryfiltered.code.tex
 \pgf@yd=\dimen265
 \w@pgf@writea=\write3
 \r@pgf@reada=\read3
-\c@pgf@counta=\count311
-\c@pgf@countb=\count312
-\c@pgf@countc=\count313
-\c@pgf@countd=\count314
+\c@pgf@counta=\count307
+\c@pgf@countb=\count308
+\c@pgf@countc=\count309
+\c@pgf@countd=\count310
 \t@pgf@toka=\toks32
 \t@pgf@tokb=\toks33
 \t@pgf@tokc=\toks34
-\pgf@sys@id@count=\count315
+\pgf@sys@id@count=\count311
 
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
 fg
 File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
-Driver file for pgf: pgfsys-pdftex.def
+Driver file for pgf: pgfsys-xetex.def
 
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
-s-pdftex.def
-File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+s-xetex.def
+File: pgfsys-xetex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-dvipdfmx.def
+File: pgfsys-dvipdfmx.def 2025-08-29 v3.1.11a (3.1.11a)
 
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
 s-common-pdf.def
 File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)
+\pgfsys@objnum=\count312
 )))
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
 ssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfsyssoftpath@smallbuffer@items=\count316
-\pgfsyssoftpath@bigbuffer@items=\count317
+\pgfsyssoftpath@smallbuffer@items=\count313
+\pgfsyssoftpath@bigbuffer@items=\count314
 )
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
 sprotocol.code.tex
@@ -476,7 +446,7 @@ code.tex)
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
 r.code.tex
 \pgfmath@dimen=\dimen266
-\pgfmath@count=\count318
+\pgfmath@count=\count315
 \pgfmath@box=\box59
 \pgfmath@toks=\toks35
 \pgfmath@stack@operand=\toks36
@@ -504,7 +474,7 @@ ions.integerarithmetics.code.tex)
 code.tex)
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
 .code.tex
-\c@pgfmathroundto@lastzeros=\count319
+\c@pgfmathroundto@lastzeros=\count316
 ))
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
 tex)
@@ -544,7 +514,7 @@ File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfpic=\box60
 \pgf@hbox=\box61
 \pgf@layerbox@main=\box62
-\pgf@picture@serial@count=\count320
+\pgf@picture@serial@count=\count317
 )
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 egraphicstate.code.tex
@@ -579,8 +549,8 @@ File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 eshade.code.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@max=\dimen290
-\pgf@sys@shading@range@num=\count321
-\pgf@shadingcount=\count322
+\pgf@sys@shading@range@num=\count318
+\pgf@shadingcount=\count319
 )
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
 eimage.code.tex
@@ -650,7 +620,7 @@ Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
 aryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@plot@mark@count=\count323
+\pgf@plot@mark@count=\count320
 \pgfplotmarksize=\dimen295
 )
 \tikz@lastx=\dimen296
@@ -665,19 +635,19 @@ File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \tikz@figbox@bg=\box66
 \tikz@tempbox=\box67
 \tikz@tempbox@bg=\box68
-\tikztreelevel=\count324
-\tikznumberofchildren=\count325
-\tikznumberofcurrentchild=\count326
-\tikz@fig@count=\count327
+\tikztreelevel=\count321
+\tikznumberofchildren=\count322
+\tikznumberofcurrentchild=\count323
+\tikz@fig@count=\count324
 
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
 matrix.code.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfmatrixcurrentrow=\count328
-\pgfmatrixcurrentcolumn=\count329
-\pgf@matrix@numberofcolumns=\count330
+\pgfmatrixcurrentrow=\count325
+\pgfmatrixcurrentcolumn=\count326
+\pgf@matrix@numberofcolumns=\count327
 )
-\tikz@expandcount=\count331
+\tikz@expandcount=\count328
 
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
 z/libraries\tikzlibrarytopaths.code.tex
@@ -697,7 +667,7 @@ File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count332
+\c@float@type=\count329
 \float@exts=\toks40
 \float@box=\box69
 \@float@everytoks=\toks41
@@ -735,20 +705,20 @@ Package caption Warning: Unknown document class (or package),
 (caption)                standard defaults will be used.
 See the caption package documentation for explanation.
 
-\c@caption@flags=\count333
-\c@continuedfloat=\count334
+\c@caption@flags=\count330
+\c@continuedfloat=\count331
 Package caption Info: float package is loaded.
 )
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 Package caption Info: New subtype `subfigure' on input line 238.
-\c@subfigure=\count335
+\c@subfigure=\count332
 Package caption Info: New subtype `subtable' on input line 238.
-\c@subtable=\count336
+\c@subtable=\count333
 ) (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip56
-\multirow@cntb=\count337
+\multirow@cntb=\count334
 \multirow@dima=\skip57
 \bigstrutjot=\dimen316
 ) (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
@@ -760,12 +730,12 @@ Package: gensymb 2022/10/17 v1.0.2 (KJH)
 )
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.sty
 Package: csquotes 2026-05-19 v5.2p context-sensitive quotations (JAW)
-\csq@reset=\count338
-\csq@gtype=\count339
-\csq@glevel=\count340
-\csq@qlevel=\count341
-\csq@maxlvl=\count342
-\csq@tshold=\count343
+\csq@reset=\count335
+\csq@gtype=\count336
+\csq@glevel=\count337
+\csq@qlevel=\count338
+\csq@maxlvl=\count339
+\csq@tshold=\count340
 \csq@ltx@everypar=\toks42
 
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/csquotes\csquotes.def
@@ -781,17 +751,17 @@ File: csquotes.cfg
 Package: mcode 2014/03/06 2.5
  - settings optimized for display (colour formating)
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
-\lst@mode=\count344
+\lst@mode=\count341
 \lst@gtempboxa=\box71
 \lst@token=\toks43
-\lst@length=\count345
+\lst@length=\count342
 \lst@currlwidth=\dimen317
-\lst@column=\count346
-\lst@pos=\count347
+\lst@column=\count343
+\lst@pos=\count344
 \lst@lostspace=\dimen318
 \lst@width=\dimen319
-\lst@newlines=\count348
-\lst@lineno=\count349
+\lst@newlines=\count345
+\lst@lineno=\count346
 \lst@maxwidth=\dimen320
 
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty
@@ -799,8 +769,8 @@ File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
 )
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
-\c@lstnumber=\count350
-\lst@skipnumbers=\count351
+\c@lstnumber=\count347
+\lst@skipnumbers=\count348
 \lst@framebox=\box72
 )
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
@@ -832,7 +802,7 @@ Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
-Package pdftexcmds Info: \pdfdraftmode found.
+Package pdftexcmds Info: \pdfdraftmode not found.
 )
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
@@ -841,7 +811,7 @@ Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 )) (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/logreq\logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
-\lrq@indent=\count352
+\lrq@indent=\count349
 
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/logreq\logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
@@ -849,49 +819,49 @@ File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
-\c@tabx@nest=\count353
-\c@listtotal=\count354
-\c@listcount=\count355
-\c@liststart=\count356
-\c@liststop=\count357
-\c@citecount=\count358
-\c@citetotal=\count359
-\c@multicitecount=\count360
-\c@multicitetotal=\count361
-\c@instcount=\count362
-\c@maxnames=\count363
-\c@minnames=\count364
-\c@maxitems=\count365
-\c@minitems=\count366
-\c@citecounter=\count367
-\c@maxcitecounter=\count368
-\c@savedcitecounter=\count369
-\c@uniquelist=\count370
-\c@uniquename=\count371
-\c@refsection=\count372
-\c@refsegment=\count373
-\c@maxextratitle=\count374
-\c@maxextratitleyear=\count375
-\c@maxextraname=\count376
-\c@maxextradate=\count377
-\c@maxextraalpha=\count378
-\c@abbrvpenalty=\count379
-\c@highnamepenalty=\count380
-\c@lownamepenalty=\count381
-\c@maxparens=\count382
-\c@parenlevel=\count383
-\blx@tempcnta=\count384
-\blx@tempcntb=\count385
-\blx@tempcntc=\count386
-\c@blx@maxsection=\count387
-\blx@maxsegment@0=\count388
-\blx@notetype=\count389
-\blx@parenlevel@text=\count390
-\blx@parenlevel@foot=\count391
-\blx@sectionciteorder@0=\count392
-\blx@sectionciteorderinternal@0=\count393
-\blx@entrysetcounter=\count394
-\blx@biblioinstance=\count395
+\c@tabx@nest=\count350
+\c@listtotal=\count351
+\c@listcount=\count352
+\c@liststart=\count353
+\c@liststop=\count354
+\c@citecount=\count355
+\c@citetotal=\count356
+\c@multicitecount=\count357
+\c@multicitetotal=\count358
+\c@instcount=\count359
+\c@maxnames=\count360
+\c@minnames=\count361
+\c@maxitems=\count362
+\c@minitems=\count363
+\c@citecounter=\count364
+\c@maxcitecounter=\count365
+\c@savedcitecounter=\count366
+\c@uniquelist=\count367
+\c@uniquename=\count368
+\c@refsection=\count369
+\c@refsegment=\count370
+\c@maxextratitle=\count371
+\c@maxextratitleyear=\count372
+\c@maxextraname=\count373
+\c@maxextradate=\count374
+\c@maxextraalpha=\count375
+\c@abbrvpenalty=\count376
+\c@highnamepenalty=\count377
+\c@lownamepenalty=\count378
+\c@maxparens=\count379
+\c@parenlevel=\count380
+\blx@tempcnta=\count381
+\blx@tempcntb=\count382
+\blx@tempcntc=\count383
+\c@blx@maxsection=\count384
+\blx@maxsegment@0=\count385
+\blx@notetype=\count386
+\blx@parenlevel@text=\count387
+\blx@parenlevel@foot=\count388
+\blx@sectionciteorder@0=\count389
+\blx@sectionciteorderinternal@0=\count390
+\blx@entrysetcounter=\count391
+\blx@biblioinstance=\count392
 \labelnumberwidth=\skip58
 \labelalphawidth=\skip59
 \biblabelsep=\skip60
@@ -903,9 +873,9 @@ Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 \blx@bcfin=\read4
 \blx@bcfout=\write4
 \blx@langwohyphens=\language80
-\c@mincomprange=\count396
-\c@maxcomprange=\count397
-\c@mincompwidth=\count398
+\c@mincomprange=\count393
+\c@maxcomprange=\count394
+\c@mincompwidth=\count395
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
 
@@ -916,74 +886,74 @@ Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'ieee.dbx' not found.
 Package biblatex Info: Trying to load biblatex custom data model...
 Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
-\c@afterword=\count399
-\c@savedafterword=\count400
-\c@annotator=\count401
-\c@savedannotator=\count402
-\c@author=\count403
-\c@savedauthor=\count404
-\c@bookauthor=\count405
-\c@savedbookauthor=\count406
-\c@commentator=\count407
-\c@savedcommentator=\count408
-\c@editor=\count409
-\c@savededitor=\count410
-\c@editora=\count411
-\c@savededitora=\count412
-\c@editorb=\count413
-\c@savededitorb=\count414
-\c@editorc=\count415
-\c@savededitorc=\count416
-\c@foreword=\count417
-\c@savedforeword=\count418
-\c@holder=\count419
-\c@savedholder=\count420
-\c@introduction=\count421
-\c@savedintroduction=\count422
-\c@namea=\count423
-\c@savednamea=\count424
-\c@nameb=\count425
-\c@savednameb=\count426
-\c@namec=\count427
-\c@savednamec=\count428
-\c@translator=\count429
-\c@savedtranslator=\count430
-\c@shortauthor=\count431
-\c@savedshortauthor=\count432
-\c@shorteditor=\count433
-\c@savedshorteditor=\count434
-\c@labelname=\count435
-\c@savedlabelname=\count436
-\c@institution=\count437
-\c@savedinstitution=\count438
-\c@lista=\count439
-\c@savedlista=\count440
-\c@listb=\count441
-\c@savedlistb=\count442
-\c@listc=\count443
-\c@savedlistc=\count444
-\c@listd=\count445
-\c@savedlistd=\count446
-\c@liste=\count447
-\c@savedliste=\count448
-\c@listf=\count449
-\c@savedlistf=\count450
-\c@location=\count451
-\c@savedlocation=\count452
-\c@organization=\count453
-\c@savedorganization=\count454
-\c@origlocation=\count455
-\c@savedoriglocation=\count456
-\c@origpublisher=\count457
-\c@savedorigpublisher=\count458
-\c@publisher=\count459
-\c@savedpublisher=\count460
-\c@language=\count461
-\c@savedlanguage=\count462
-\c@origlanguage=\count463
-\c@savedoriglanguage=\count464
-\c@pageref=\count465
-\c@savedpageref=\count466
+\c@afterword=\count396
+\c@savedafterword=\count397
+\c@annotator=\count398
+\c@savedannotator=\count399
+\c@author=\count400
+\c@savedauthor=\count401
+\c@bookauthor=\count402
+\c@savedbookauthor=\count403
+\c@commentator=\count404
+\c@savedcommentator=\count405
+\c@editor=\count406
+\c@savededitor=\count407
+\c@editora=\count408
+\c@savededitora=\count409
+\c@editorb=\count410
+\c@savededitorb=\count411
+\c@editorc=\count412
+\c@savededitorc=\count413
+\c@foreword=\count414
+\c@savedforeword=\count415
+\c@holder=\count416
+\c@savedholder=\count417
+\c@introduction=\count418
+\c@savedintroduction=\count419
+\c@namea=\count420
+\c@savednamea=\count421
+\c@nameb=\count422
+\c@savednameb=\count423
+\c@namec=\count424
+\c@savednamec=\count425
+\c@translator=\count426
+\c@savedtranslator=\count427
+\c@shortauthor=\count428
+\c@savedshortauthor=\count429
+\c@shorteditor=\count430
+\c@savedshorteditor=\count431
+\c@labelname=\count432
+\c@savedlabelname=\count433
+\c@institution=\count434
+\c@savedinstitution=\count435
+\c@lista=\count436
+\c@savedlista=\count437
+\c@listb=\count438
+\c@savedlistb=\count439
+\c@listc=\count440
+\c@savedlistc=\count441
+\c@listd=\count442
+\c@savedlistd=\count443
+\c@liste=\count444
+\c@savedliste=\count445
+\c@listf=\count446
+\c@savedlistf=\count447
+\c@location=\count448
+\c@savedlocation=\count449
+\c@organization=\count450
+\c@savedorganization=\count451
+\c@origlocation=\count452
+\c@savedoriglocation=\count453
+\c@origpublisher=\count454
+\c@savedorigpublisher=\count455
+\c@publisher=\count456
+\c@savedpublisher=\count457
+\c@language=\count458
+\c@savedlanguage=\count459
+\c@origlanguage=\count460
+\c@savedoriglanguage=\count461
+\c@pageref=\count462
+\c@savedpageref=\count463
 \shorthandwidth=\skip66
 \shortjournalwidth=\skip67
 \shortserieswidth=\skip68
@@ -998,6 +968,11 @@ Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
 \localshorttitlewidth=\skip77
 \localshortauthorwidth=\skip78
 \localshorteditorwidth=\skip79
+Package biblatex Info: Trying to load enhanced support for Unicode engines...
+Package biblatex Info: ... file 'blx-unicode.def' found.
+
+(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\blx-unicode.de
+f)
 Package biblatex Info: Trying to load compatibility code...
 Package biblatex Info: ... file 'blx-compat.def' found.
 
@@ -1008,19 +983,19 @@ Package biblatex Info: Trying to load generic definitions...
 Package biblatex Info: ... file 'biblatex.def' found.
  (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.def
 File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
-\c@textcitecount=\count467
-\c@textcitetotal=\count468
-\c@textcitemaxnames=\count469
-\c@biburlbigbreakpenalty=\count470
-\c@biburlbreakpenalty=\count471
-\c@biburlnumpenalty=\count472
-\c@biburlucpenalty=\count473
-\c@biburllcpenalty=\count474
+\c@textcitecount=\count464
+\c@textcitetotal=\count465
+\c@textcitemaxnames=\count466
+\c@biburlbigbreakpenalty=\count467
+\c@biburlbreakpenalty=\count468
+\c@biburlnumpenalty=\count469
+\c@biburlucpenalty=\count470
+\c@biburllcpenalty=\count471
 \biburlbigskip=\muskip19
 \biburlnumskip=\muskip20
 \biburlucskip=\muskip21
 \biburllcskip=\muskip22
-\c@smartand=\count475
+\c@smartand=\count472
 )
 Package biblatex Info: Trying to load bibliography style 'ieee'...
 Package biblatex Info: ... file 'ieee.bbx' found.
@@ -1045,8 +1020,8 @@ Package biblatex Info: ... file 'standard.bbx' found.
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/bbx\standard.b
 bx
 File: standard.bbx 2025/07/10 v3.21 biblatex bibliography style (PK/MW)
-\c@bbx:relatedcount=\count476
-\c@bbx:relatedtotal=\count477
+\c@bbx:relatedcount=\count473
+\c@bbx:relatedtotal=\count474
 ))))
 Package biblatex Info: Trying to load citation style 'ieee'...
 Package biblatex Info: ... file 'ieee.cbx' found.
@@ -1076,16 +1051,19 @@ Package biblatex Info: ... file 'biblatex.cfg' found.
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/biblatex\biblatex.cfg
 File: biblatex.cfg 
 )
-Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: XeTeX detected.
+(biblatex)             Assuming input encoding 'utf8'.
 Package biblatex Info: Document encoding is UTF8 ....
 
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
 Package: expl3 2026-01-19 L3 programming layer (loader) 
 
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
-tex.def
-File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count478
+(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-xet
+ex.def
+File: l3backend-xetex.def 2025-10-09 L3 backend support: XeTeX
+\g__graphics_track_int=\count475
+\g__pdfannot_backend_int=\count476
+\g__pdfannot_backend_link_int=\count477
 ))
 Package biblatex Info: ... and expl3
 (biblatex)             2026-01-19 L3 programming layer (loader) 
@@ -1125,6 +1103,8 @@ LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 54.
 LaTeX Font Info:    ... okay on input line 54.
 LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 54.
 LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 54.
+LaTeX Font Info:    ... okay on input line 54.
 LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 54.
 LaTeX Font Info:    ... okay on input line 54.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 54.
@@ -1137,45 +1117,15 @@ Package microtype Info: Applying patch `eqnum' on input line 54.
 Package microtype Info: Applying patch `footnote' on input line 54.
 Package microtype Info: Applying patch `verbatim' on input line 54.
 LaTeX Info: Redefining \microtypesetup on input line 54.
-Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
-Package microtype Info: Automatic font expansion enabled (level 2),
-(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
-Package microtype Info: Using default expansion set `alltext-nott'.
-Package microtype Info: Patching command `\showhyphens'.
 Package microtype Info: No adjustment of tracking.
-Package microtype Info: No adjustment of interword spacing.
-Package microtype Info: No adjustment of character kerning.
+Package microtype Info: No adjustment of spacing.
+Package microtype Info: No adjustment of kerning.
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
-ii
-[Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count479
-\scratchdimen=\dimen321
-\scratchbox=\box73
-\nofMPsegments=\count480
-\nofMParguments=\count481
-\everyMPshowfont=\toks44
-\MPscratchCnt=\count482
-\MPscratchDim=\dimen322
-\MPnumerator=\count483
-\makeMPintoPDFobject=\count484
-\everyMPtoPDFconversion=\toks45
-)
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
-ase.sty
-Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
-85.
-
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
-fg
-File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
-))
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
@@ -1191,7 +1141,7 @@ Package gensymb Info: Using \Omega for \ohm on input line 54.
 
 Package gensymb Warning: Not defining \micro.
 
-\c@lstlisting=\count485
+\c@lstlisting=\count478
 Package biblatex Info: Trying to load language 'portuguese'...
 Package biblatex Info: ... file 'portuguese.lbx' found.
 
@@ -1199,7 +1149,8 @@ Package biblatex Info: ... file 'portuguese.lbx' found.
 .lbx
 File: portuguese.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 )
-Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: XeTeX detected.
+(biblatex)             Assuming input encoding 'utf8'.
 Package biblatex Info: Automatic encoding selection.
 (biblatex)             Assuming data encoding 'utf8'.
 \openout4 = `Main.bcf'.
@@ -1209,12 +1160,12 @@ Package biblatex Info: ... file 'Main.bbl' found.
  (Main.bbl)
 Package biblatex Info: Reference section=0 on input line 54.
 Package biblatex Info: Reference segment=0 on input line 54.
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 6
-5.
 
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
-File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
+Underfull \hbox (badness 2080) in paragraph at lines 72--74
+[]\T1/lmr/bx/it/9 Index Terms\T1/lmr/bx/n/9 ---Eletrificação vei-cu-lar, Uni-da
+de de
+ []
+
 (Capitulos/introducao.tex
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10'.
@@ -1265,116 +1216,54 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-<./images/fig01_diagrama.png, id=4, 243.5499pt x 55.28654pt>
-File: ./images/fig01_diagrama.png Graphic file (type png)
-<use ./images/fig01_diagrama.png>
-Package pdftex.def Info: ./images/fig01_diagrama.png  used on input line 8.
-(pdftex.def)             Requested size: 252.0pt x 57.20474pt.
+File: ./images/fig01_diagrama.png Graphic file (type bmp)
+<./images/fig01_diagrama.png>
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 28.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 28.
 )
-(Capitulos/circuitos_analisados.tex [1{C:/Users/vitor/AppData/Local/MiKTeX/font
-s/map/pdftex/pdftex.map}{C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/enc
-/dvips/lm/lm-ec.enc}{C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/enc/dvi
-ps/lm/lm-ts1.enc}
+(Capitulos/circuitos_analisados.tex [1
 
 
-{C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}
-{C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc} <./
-images/fig01_diagrama.png (PNG copy)>])
-(Capitulos/definicao_problema.tex [2{C:/Users/vitor/AppData/Local/Programs/MiKT
-eX/fonts/enc/dvips/lm/lm-mathsy.enc}]
-<./images/fig_oito_estados.pdf, id=35, page=1, 293.64304pt x 378.8825pt>
+]) (Capitulos/definicao_problema.tex
+[2]
 File: ./images/fig_oito_estados.pdf Graphic file (type pdf)
 <use ./images/fig_oito_estados.pdf, page 1>
-Package pdftex.def Info: ./images/fig_oito_estados.pdf , page1 used on input li
-ne 39.
-(pdftex.def)             Requested size: 252.0pt x 325.1504pt.
-<./images/fig_oito_estados.pdf, id=36, page=2, 293.64304pt x 378.8825pt>
 File: ./images/fig_oito_estados.pdf Graphic file (type pdf)
 <use ./images/fig_oito_estados.pdf, page 2>
-Package pdftex.def Info: ./images/fig_oito_estados.pdf , page2 used on input li
-ne 47.
-(pdftex.def)             Requested size: 252.0pt x 325.1504pt.
- [3 <./images/fig_oito_estados.pdf> <./images/fig_oito_estados.pdf>]
+ [3]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 88.
-<./images/fig02_formas_onda.pdf, id=81, 247.92625pt x 242.9075pt>
 File: ./images/fig02_formas_onda.pdf Graphic file (type pdf)
 <use ./images/fig02_formas_onda.pdf>
-Package pdftex.def Info: ./images/fig02_formas_onda.pdf  used on input line 144
-.
-(pdftex.def)             Requested size: 252.0pt x 246.90245pt.
- [4{C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.e
-nc} <./images/fig02_formas_onda.pdf>])
-(Capitulos/implementacao_simulink.tex [5]
-<./images/fig04_circuito_simulink.png, id=142, 246.98273pt x 67.39177pt>
-File: ./images/fig04_circuito_simulink.png Graphic file (type png)
-<use ./images/fig04_circuito_simulink.png>
-Package pdftex.def Info: ./images/fig04_circuito_simulink.png  used on input li
-ne 7.
-(pdftex.def)             Requested size: 252.0pt x 68.76439pt.
-<./images/fig05_controle_simulink.png, id=143, 1700.3525pt x 670.505pt>
-File: ./images/fig05_controle_simulink.png Graphic file (type png)
-<use ./images/fig05_controle_simulink.png>
-Package pdftex.def Info: ./images/fig05_controle_simulink.png  used on input li
-ne 14.
-(pdftex.def)             Requested size: 252.0pt x 99.36414pt.
+ [4]) (Capitulos/implementacao_simulink.tex [5]
+File: ./images/fig04_circuito_simulink.png Graphic file (type bmp)
+<./images/fig04_circuito_simulink.png>
+File: ./images/fig05_controle_simulink.png Graphic file (type bmp)
+<./images/fig05_controle_simulink.png>
 )
 (Capitulos/resultados_implementacao.tex
-Underfull \hbox (badness 1655) in paragraph at lines 7--8
-\T1/lmr/m/n/10 (+20) tir do mesmo mo-delo, am-bos par-tindo de $\OT1/lmr/bx/n/1
-0 (+20) x\OT1/lmr/m/n/10 (+20) (0) =
+Underfull \hbox (badness 2261) in paragraph at lines 7--8
+\T1/lmr/m/n/10 tir do mesmo mo-delo, am-bos par-tindo de $\OT1/lmr/bx/n/10 x\OT
+1/lmr/m/n/10 (0) =
  []
 
-<./images/fig06_sem_controle_etapas.pdf, id=145, 255.95625pt x 255.95625pt>
 File: ./images/fig06_sem_controle_etapas.pdf Graphic file (type pdf)
 <use ./images/fig06_sem_controle_etapas.pdf>
-Package pdftex.def Info: ./images/fig06_sem_controle_etapas.pdf  used on input 
-line 17.
-(pdftex.def)             Requested size: 252.0pt x 251.99925pt.
-<./images/fig07_sem_controle_scope.pdf, id=146, 255.95625pt x 241.90375pt>
 File: ./images/fig07_sem_controle_scope.pdf Graphic file (type pdf)
 <use ./images/fig07_sem_controle_scope.pdf>
-Package pdftex.def Info: ./images/fig07_sem_controle_scope.pdf  used on input l
-ine 24.
-(pdftex.def)             Requested size: 252.0pt x 238.16402pt.
-[6 <./images/fig04_circuito_simulink.png (PNG copy)> <./images/fig05_controle_s
-imulink.png> <./images/fig06_sem_controle_etapas.pdf>]
-<./images/fig08_com_controle_etapas.pdf, id=197, 255.95625pt x 330.23375pt>
+[6]
 File: ./images/fig08_com_controle_etapas.pdf Graphic file (type pdf)
 <use ./images/fig08_com_controle_etapas.pdf>
-Package pdftex.def Info: ./images/fig08_com_controle_etapas.pdf  used on input 
-line 33.
-(pdftex.def)             Requested size: 252.0pt x 325.12846pt.
-<./images/fig09_com_controle_sinais.pdf, id=198, 255.95625pt x 241.90375pt>
 File: ./images/fig09_com_controle_sinais.pdf Graphic file (type pdf)
 <use ./images/fig09_com_controle_sinais.pdf>
-Package pdftex.def Info: ./images/fig09_com_controle_sinais.pdf  used on input 
-line 40.
-(pdftex.def)             Requested size: 252.0pt x 238.16402pt.
-
-
-LaTeX Warning: Text page 7 contains only floats.
-
-
-Overfull \vbox (4.09277pt too high) has occurred while \output is active []
-
-
-[7 <./images/fig07_sem_controle_scope.pdf> <./images/fig08_com_controle_etapas.
-pdf> <./images/fig09_com_controle_sinais.pdf>]
-<./images/fig10_impedancia.pdf, id=341, 241.90375pt x 229.85875pt>
+ [7]
 File: ./images/fig10_impedancia.pdf Graphic file (type pdf)
 <use ./images/fig10_impedancia.pdf>
-Package pdftex.def Info: ./images/fig10_impedancia.pdf  used on input line 104.
-
-(pdftex.def)             Requested size: 241.90315pt x 229.85817pt.
 LaTeX Font Info:    Trying to load font information for T1+phv on input line 10
 4.
-
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
+ (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
 Package microtype Info: Loading generic protrusion settings for font family
@@ -1383,40 +1272,25 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
 104.
-
-(C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmss.fd
+ (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [8{C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc} <
-./images/fig10_impedancia.pdf>]
-<./images/fig11_autovalores.pdf, id=452, 233.87375pt x 186.6975pt>
+
+[8]
 File: ./images/fig11_autovalores.pdf Graphic file (type pdf)
 <use ./images/fig11_autovalores.pdf>
-Package pdftex.def Info: ./images/fig11_autovalores.pdf  used on input line 131
-.
-(pdftex.def)             Requested size: 252.0pt x 201.17734pt.
 ) (Capitulos/conclusoes.tex) (Capitulos/anexos.tex
-<./images/fig12_indutores_t35ms.pdf, id=453, 247.92625pt x 298.11375pt>
 File: ./images/fig12_indutores_t35ms.pdf Graphic file (type pdf)
 <use ./images/fig12_indutores_t35ms.pdf>
-Package pdftex.def Info: ./images/fig12_indutores_t35ms.pdf  used on input line
- 31.
-(pdftex.def)             Requested size: 252.0pt x 303.01666pt.
-<./images/fig13_ultracap_t35ms.pdf, id=454, 244.915pt x 298.11375pt>
 File: ./images/fig13_ultracap_t35ms.pdf Graphic file (type pdf)
 <use ./images/fig13_ultracap_t35ms.pdf>
-Package pdftex.def Info: ./images/fig13_ultracap_t35ms.pdf  used on input line 
-38.
-(pdftex.def)             Requested size: 252.0pt x 306.74672pt.
-<./images/fig14_Cdc_t35ms.pdf, id=455, 247.92625pt x 242.9075pt>
+ [9]
 File: ./images/fig14_Cdc_t35ms.pdf Graphic file (type pdf)
 <use ./images/fig14_Cdc_t35ms.pdf>
-Package pdftex.def Info: ./images/fig14_Cdc_t35ms.pdf  used on input line 45.
-(pdftex.def)             Requested size: 252.0pt x 246.90245pt.
 )
 
 ** Conference Paper **
@@ -1429,61 +1303,26 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[9 <./images/fig11_autovalores.pdf> <./images/fig12_indutores_t35ms.pdf>]
-[10
-
- <./images/fig13_ultracap_t35ms.pdf> <./images/fig14_Cdc_t35ms.pdf>]
-(Main.aux)
+[10] (Main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
 Package logreq Info: Writing requests to 'Main.run.xml'.
 \openout1 = `Main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 30376 strings out of 467866
- 596661 string characters out of 5418325
- 1454213 words of memory out of 5000000
- 58465 multiletter control sequences out of 15000+600000
- 873204 words of font info for 309 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 84i,12n,94p,1794b,1601s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
-b><C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb
-><C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb>
-<C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb
-><C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pf
-b><C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pf
-b><C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pf
-b><C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb
-><C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb>
-<C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><
-C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C
-:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:
-/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/
-Users/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/U
-sers/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Us
-ers/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/User
-s/vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/
-vitor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/vi
-tor/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/vito
-r/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/vitor/
-AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/vitor/
-AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri7.pfb><C:/Users/vitor/A
-ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri8.pfb><C:/Users/vitor/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/vitor/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/vitor/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy5.pfb><C:/Users/vitor/App
-Data/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/vitor/AppD
-ata/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/vitor/AppDa
-ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/vitor/AppDat
-a/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/vitor/AppData
-/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on Main.pdf (10 pages, 2194037 bytes).
-PDF statistics:
- 769 PDF objects out of 1000 (max. 8388607)
- 0 named destinations out of 1000 (max. 500000)
- 70232 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 29361 strings out of 402982
+ 570153 string characters out of 5448473
+ 1449927 words of memory out of 5000000
+ 57594 multiletter control sequences out of 15000+600000
+ 837534 words of font info for 136 fonts, out of 8000000 for 9000
+ 1348 hyphenation exceptions out of 8191
+ 84i,12n,94p,1742b,3965s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
+Output written on Main.pdf (10 pages).
