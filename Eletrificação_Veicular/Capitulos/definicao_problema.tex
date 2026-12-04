@@ -32,6 +32,15 @@ $s_bs_cs_{pv}$ & Chaves ON & Braços no barramento & $C_{dc}\dot v_{dc}$ \\
 \end{tabular}
 \end{table}
 
+Os circuitos equivalentes dos oito estados são apresentados na Figura~\ref{fig:oito_estados}. Com a chave inferior fechada, a fonte e o indutor do ramo formam uma malha isolada do barramento; com a chave superior fechada, o ramo é conectado ao nó de $C_{dc}$ e $R$.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_oito_estados.pdf}
+\caption{Circuitos equivalentes dos oito estados de condução ($s_bs_cs_{pv}$).}
+\label{fig:oito_estados}
+\end{figure*}
+
 Em cada intervalo, a derivada da corrente do indutor vale $V_k/L_k$ com a chave inferior ligada e $(V_k-V_{dc})/L_k$ com a superior ligada. Consequentemente, a tensão $v_{L_k}$ é uma onda retangular de dois níveis, a corrente $i_k$ é aproximadamente triangular, a corrente no capacitor do barramento é pulsada e a tensão $v_{dc}$, por ser sua integral, exibe ondulação em dente de serra por partes. A tensão do ultracapacitor, por sua vez, é a integral de $-i_c/C$, decrescendo na descarga e crescendo na recarga. Em regime periódico, impondo valor médio nulo para $v_{L_k}$, obtém-se
 \begin{equation}
 V_{dc}=\frac{V_b}{1-d_b}=\frac{V_{pv}}{1-d_{pv}}=\frac{V_c}{1-d_c},
@@ -42,6 +51,22 @@ sendo a última igualdade apenas quase-estacionária, pois $v_c$ varia ao longo 
 \Delta i_{L_k}=\frac{V_k\,d_k}{L_k\,f_s}.
 \label{eq:dI}
 \end{equation}
+As Figuras~\ref{fig:ondas_L} e~\ref{fig:ondas_C} apresentam as formas de onda teóricas de tensão e corrente em todos os indutores e capacitores, para três períodos no regime do Caso~4 ($V_{dc}=400$ V, $v_c=300$ V, $I_b=20$ A, $I_c=0$ e $I_{pv}=16$ A), desprezando o efeito da ondulação de $v_{dc}$ sobre $v_{L_k}$. A corrente no capacitor do barramento é $i_{C_{dc}}=\alpha_bi_b+\alpha_ci_c+\alpha_{pv}i_{pv}-i_R$, com $i_R=20$ A, e a do ultracapacitor, positiva na carga, é $i_C=-i_c$. A ondulação de $v_C$ é parabólica por trechos e vale $\Delta v_C=\Delta i_c/(8Cf_s)\approx62\ \mu$V.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_ondas_indutores.pdf}
+\caption{Tensões e correntes nos indutores em regime periódico (Caso~4).}
+\label{fig:ondas_L}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_ondas_capacitores.pdf}
+\caption{Correntes e tensões no capacitor do barramento e no ultracapacitor (Caso~4).}
+\label{fig:ondas_C}
+\end{figure*}
+
 A Figura~\ref{fig:ondas} apresenta, para três períodos PWM, os comandos das chaves inferiores, as correntes nos indutores e a tensão do barramento obtidos por simulação.
 
 \begin{figure}[H]

@@ -47,7 +47,7 @@
 \label{fig:braco_vienna}
 \end{figure}
 
-A Fig.~\ref{fig:braco_vienna} mostra o braço do retificador de Vienna de quatro fios,
+A Fig.~\ref{fig:braco_vienna} mostra o braço do retificador de Vienna de quatro fios; como o neutro está ligado ao ponto médio M,
 a tensão aplicada à fase é a tensão de polo $v_{kM}$, e cada fase $k \in \{a,b,c\}$ é descrita de forma independente, como apresentado na equação~\eqref{eq:modelo_vienna4}.
 
 \begin{equation}
@@ -56,13 +56,13 @@ a tensão aplicada à fase é a tensão de polo $v_{kM}$, e cada fase $k \in \{a
         v_{kM} =
         \begin{cases}
             (1-d_k)V_{C1},  & i_k > 0\\
-            -(1-d_k)V_{C2}, & i_k < 0
+            -(1-d_k)V_{C2}, & i_k < 0.
         \end{cases}
     \end{gathered}
     \label{eq:modelo_vienna4}
 \end{equation}
 
-Na equação, $d_k$ é a razão cíclica da chave $S_k$. Além disso, os capacitores respeitam a
+Na equação, $d_k$ é a razão cíclica da chave $S_k$ e $v_{kM}$ é a tensão de fase da rede. Além disso, os capacitores respeitam a
 equação~\eqref{eq:capacitores}.
 
 \begin{equation}
@@ -83,12 +83,12 @@ Além disso, em regime permanente, o conversor deve sintetizar uma tensão, que 
 
 Na equação~\eqref{eq:fasor}, $\varphi>0$ representa uma corrente atrasada. Pela equação~\eqref{eq:modelo_vienna4}, $v_{kM}$ tem sempre o mesmo sinal de $i_k$. Caso $\fasor{V}_{\sub{conv}}$ e $\fasor{I}$ não estejam em fase,
 então para cada semiciclo, existe um intervalo em que a tensão necessária tem o sinal oposto ao da corrente
-e, dessa forma, a corrente irá se distorcer em decorrência da saturação de $d_k$. Desconsiderando $R$ na equação~\eqref{eq:fasor}, o alinhamento
+e, dessa forma, a corrente irá se distorcer em decorrência da saturação de $d_k$. A resistência $R$ na equação~\eqref{eq:fasor}, não altera essa condição pois a queda $R\fasor{I}$ está em fase com a corrente, o que impõe $\fasor{V}_{\sub{conv}}/\fasor{I}$ real, o alinhamento
 entre a corrente e a tensão do conversor exige que $V_{\sub{pk}}\sin\varphi = \omega_{0}LA$, ou seja, a corrente de linha fica em fase com a tensão do conversor e atrasada de $\psi_0$ em relação à tensão da rede.
 Tendo isso em vista, tem-se a equação~\eqref{eq:phi}.
 
 \begin{equation}
-    \varphi = \psi_0 = \arcsin\!\left(\frac{\omega_0 L A}{V_{\sub{pk}}}\right)
+    \varphi = \psi_0 = \arcsin\!\left(\frac{\omega_0 L A}{V_{\sub{pk}}}\right).
     \label{eq:phi}
 \end{equation}
 
