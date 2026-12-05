@@ -1,0 +1,105 @@
+\documentclass[conference]{IEEEtran}
+
+% ---------- Pacotes ----------
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{gensymb}
+\usepackage{csquotes}
+\usepackage{mcode}
+\usepackage[style=ieee,backend=biber,sorting=none]{biblatex}
+
+\graphicspath{{./images/}}
+\addbibresource{relatorio.bib}
+
+% Macros auxiliares (\TODO e \figsim)
+\input{Capitulos/macros}
+
+% Ajuste de rótulos para o português
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabela}
+\def\figureautorefname{Figura}
+
+% Trechos novos em vermelho. Para a versão final, troque as duas linhas por:
+% \newcommand{\novo}[1]{#1} e \newenvironment{novobloco}{}{}
+\newcommand{\novo}[1]{\textcolor{red}{#1}}
+\newenvironment{novobloco}{\color{red}}{}
+
+% Quebra automática de equações longas em coluna dupla
+\allowdisplaybreaks[4]
+
+% Listagens de código (mantidas do modelo original)
+\lstset{
+    literate=
+    {á}{{\'a}}1 {â}{{\^a}}1 {ã}{{\~a}}1 {à}{{\`a}}1
+    {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1
+    {ô}{{\^o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c{c}}}1
+}
+
+% ---------- Numeração de páginas ----------
+\pagestyle{plain}
+
+% Não esticar as colunas até o fim da página (evita espaços em branco
+% entre parágrafos e equações quando há figuras fixas com [H])
+\raggedbottom
+
+\begin{document}
+
+\title{Relatório 1: Eletrificação veicular}
+\author{\IEEEauthorblockN{Vitor Gabriel Saturnino de Melo}
+\IEEEauthorblockA{Escola de Engenharia de São Carlos -- USP\\
+N\textsuperscript{o} USP: 14611599}
+\and
+\IEEEauthorblockN{João Pedro Muto Cisotto}
+\IEEEauthorblockA{Escola de Engenharia de São Carlos -- USP\\
+N\textsuperscript{o} USP: 14761684}}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Este trabalho apresenta a resolução de um problema de eletrificação veicular
+envolvendo uma unidade de energia composta por dois conjuntos de baterias e
+um ultracapacitor, conectados a um barramento CC por conversores que operam
+em modo de condução contínua. São analisados todos os estados de condução
+do circuito e suas formas de onda, e os componentes são dimensionados de
+acordo com critérios de ondulação e parâmetros de projeto. O sistema é então 
+representado por um modelo no espaço de estados, cuja equivalência com o circuito é verificada por simulações em três etapas.
+Para obter uma resposta mais precisa e controlada, o circuito é implementado
+em Simulink e cada conversor é analisado isoladamente e em conjunto, e 
+implementa-se um controle em dupla malha, com PI de corrente e malha externa
+de tensão do tipo \textit{droop}, comparado ao sistema sem controle. 
+Por fim, calcula-se a resposta em frequência da impedância vista pela carga e
+o comportamento dos autovalores, evidenciando a influência do controle sobre
+a impedância e sobre a estabilidade.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Eletrificação veicular, Unidade de energia, Controle \textit{droop}
+\end{IEEEkeywords}
+
+\input{Capitulos/introducao}
+\input{Capitulos/circuitos_analisados}
+\input{Capitulos/definicao_problema}
+\input{Capitulos/implementacao_simulink}
+\input{Capitulos/resultados_implementacao}
+\input{Capitulos/conclusoes}
+\printbibliography
+\input{Capitulos/anexos}
+\input{Capitulos/apendice_codigos}
+
+
+\end{document}

@@ -1,0 +1,32 @@
+% Apendice B: codigos essenciais (arquivos em codigos/)
+\clearpage
+\onecolumn
+\lstset{basicstyle=\ttfamily\footnotesize,numbers=left,numberstyle=\tiny\color{gray},frame=single,breaklines=true,columns=fullflexible,keepspaces=true,xleftmargin=1.5em}
+\section*{\novo{Apêndice B: Códigos de simulação}}
+
+\begin{novobloco}
+Este apêndice reúne os códigos usados nas simulações. O script de inicialização é chamado pelos \emph{callbacks} \texttt{PreLoadFcn} e \texttt{InitFcn} do modelo \texttt{P2026\_completo\_droop.slx} e define todos os parâmetros; os códigos B.2 a B.4 são os dos blocos MATLAB Function do modelo; B.5 é o cálculo da impedância e dos autovalores. Foram incluídos apenas os códigos essenciais.
+
+No modelo, cada malha de corrente usa um bloco \emph{PID Controller} discreto (forma paralela, $T=1$ $\mu$s) com os ganhos da Tabela~\ref{tab:ganhos}, saída limitada em $\pm1$ e \emph{anti-windup} por \emph{clamping}; a saída do PI é somada a $d^{ff}_k$ e limitada em $[0{,}02;\,0{,}98]$ antes do gerador PWM (portadora dente-de-serra de 20 kHz). As etapas 2 e 3 usam o mesmo bloco de equações (B.4), seguido de um integrador discreto com condição inicial \texttt{x0\_etapas} e passo \texttt{Ts\_sim}; a razão cíclica média $\bar d_k$ é obtida por um integrador discreto do comando e por um atraso de \texttt{round(Ts\_pwm/Ts\_sim)} amostras.
+\end{novobloco}
+
+\subsection*{\novo{B.1 Inicialização dos parâmetros (\texttt{init\_P2026\_droop.m})}}
+\novo{Define os parâmetros do circuito, os ganhos dos PI e os parâmetros do \emph{droop}.}
+\lstinputlisting{codigos/init_P2026_droop.m}
+
+\subsection*{\novo{B.2 Malha externa: \emph{droop} (bloco MATLAB Function)}}
+\novo{As saídas \texttt{Jstar} e \texttt{vdc\_ref} são apenas de monitoração; \texttt{vdc\_ref} é a solução de \eqref{eq:balanco_droop} para a corrente de carga medida, usada na Figura~\ref{fig:scope2}.}
+\lstinputlisting{codigos/droop.m}
+
+\subsection*{\novo{B.3 \emph{Feedforward} da razão cíclica (bloco MATLAB Function)}}
+\novo{O vetor \texttt{prm} é \texttt{[Vb Vpv Lb Lc Lpv Cdc C]}; a saída é $d^{ff}=[d^{ff}_b;\,d^{ff}_c;\,d^{ff}_{pv}]$, e os valores mínimos de 1 V evitam divisão por zero.}
+\lstinputlisting{codigos/feedforward.m}
+
+\subsection*{\novo{B.4 Equações de estado das etapas 2 e 3 (bloco MATLAB Function)}}
+\novo{O mesmo código implementa \eqref{eq:chav} nas duas etapas; na etapa 2 a entrada \texttt{u} é o comando $s_k$ e na etapa 3 é a razão cíclica média $\bar d_k$.}
+\lstinputlisting{codigos/equacoes.m}
+
+\subsection*{\novo{B.5 Cálculo da impedância e dos autovalores}}
+\novo{Adicionar um texto explicando o que faz o código}
+\lstinputlisting{codigos/impedancia_P2026.m}
+ 

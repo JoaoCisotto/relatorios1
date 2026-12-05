@@ -1,0 +1,45 @@
+\section*{Apêndice A: Complementos}
+\label{ap:complementos}
+
+As Figuras~\ref{fig:ap_indutores}--\ref{fig:ap_cdc}, obtidas no Simulink em malha aberta (razões cíclicas fixas), em $t=35$ ms, durante o transitório de partida, complementam a Figura~\ref{fig:ondas}.
+
+A Tabela~\ref{tab:simulados} traz os valores em regime periódico obtidos pela simulação das equações chaveadas \eqref{eq:chav} para os casos 1 a 4, que reproduzem a Tabela~\ref{tab:esperado}; a maior diferença é $\Delta V_{dc}=0{,}394$ V no caso 4, contra 0,40 V em \eqref{eq:dv_caso4}, que despreza a ondulação das correntes.
+
+\begin{table}[!htb]
+\centering
+\caption{Valores simulados para os casos 1 a 4}
+\label{tab:simulados}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccccc}
+\toprule
+Caso & $V_{dc}$ [V] & $I_k$ [A] & $\Delta i_k$ [A] & $\Delta V_{dc}$ [V] \\
+\midrule
+1 & 400,0 & $I_b=20{,}0$ & 1,471 & 0,250 \\
+2 & 400,0 & $I_{pv}=16{,}0$ & 0,781 & 0,1875 \\
+3 & 400,0 & $I_c=10{,}0$ & 0,987 & 0,0937 \\
+4 & 400,0 & (20; 0; 16)$^{\dagger}$ & (1,471; 0,987; 0,781) & 0,394 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig12_indutores_t35ms.pdf}
+\caption{Comandos das chaves inferiores, correntes e tensões nos indutores e tensão do barramento em $t=35$ ms.}
+\label{fig:ap_indutores}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig13_ultracap_t35ms.pdf}
+\caption{Ramo do ultracapacitor em $t=35$ ms; $v_c$ decresce porque o ultracapacitor ainda fornece cerca de 0,15 A em média nesse instante.}
+\label{fig:ap_ultracap}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig14_Cdc_t35ms.pdf}
+\caption{Capacitor do barramento em $t=35$ ms: comandos, $i_{C_{dc}}=(1-s_b)i_b+(1-s_c)i_c+(1-s_{pv})i_{pv}-v_{dc}/R$ e $v_{dc}$; a média de $i_{C_{dc}}$ é negativa porque, nesse instante do transitório, $v_{dc}$ ainda está diminuindo.}
+\label{fig:ap_cdc}
+\end{figure}

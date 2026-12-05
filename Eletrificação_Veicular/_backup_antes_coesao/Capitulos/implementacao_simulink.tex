@@ -1,0 +1,17 @@
+\section{Implementação em Simulink}
+
+O circuito da Figura~\ref{fig:simcirc} foi construído em Simulink com a biblioteca Simscape Electrical, e o controle foi implementado aplicando diretamente as equações do projeto: os PI de corrente com \textit{feedforward} \eqref{eq:pi} e o \textit{droop} \eqref{eq:droop}, com os ganhos da Tabela~\ref{tab:ganhos}. As razões cíclicas alimentam PWM de $f_s=20$ kHz com comandos complementares, e o degrau de carga é aplicado por um bloco do tipo degrau. No Simulink, foram simulados os casos 4 e 5 da Tabela~\ref{tab:casos}; os valores de regime dos casos 1 a 4 (Tabela~\ref{tab:simulados}) foram obtidos integrando as equações chaveadas \eqref{eq:chav} em cada intervalo de condução, em valor médio e em ondulação pico a pico ao longo de um período. \novo{Os códigos usados estão no Apêndice~B.}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig04_circuito_simulink.png}
+\caption{Circuito implementado em Simulink.}
+\label{fig:simcirc}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig05_controle_simulink.png}
+\caption{Bloco de controle implementado em Simulink.}
+\label{fig:simctrl}
+\end{figure}

@@ -4,7 +4,7 @@
 \subsection{Ramos conversores}
 
 Antes de estudar a unidade de geração completa, é fundamental decompô-la em seus ramos, 
-e modo que o comportamento de cada elemento seja compreendido e isolado.
+de modo que o comportamento de cada elemento seja compreendido e isolado.
 O sistema da Figura~\ref{fig:diagrama} é formado por três ramos conversores, 
 cada um composto por uma fonte, um indutor e um par de chaves complementares, 
 os quais se ligam em paralelo ao barramento $C_{dc}$ com a carga $R$.
@@ -27,21 +27,37 @@ $c$ & ultracapacitor & 300 & 3,8 & $Q_5,Q_6$ & 0,25 \\
 \end{tabular}
 \end{table}
 
-Quando um ramo $k$ opera sozinho, o seu comportamento é o de um conversor elevador.
+Quando um ramo $k$ opera sozinho, o seu comportamento é o de um conversor elevador\novo{~\cite{mohan,machado}}.
 Durante o intervalo $d_kT_s$, em que a chave inferior conduz,
 o indutor é submetido a $V_k$, a corrente cresce com inclinação $V_k/L_k$ e o capacitor $C_{dc}$
 alimenta a carga. No intervalo restante, a chave superior conduz,
 o indutor é submetido a $V_k-v_{dc}$, a corrente decresce e o capacitor é recarregado.
-Em regime, o balanço de tensão no indutor e de corrente no capacitor podem ser representados pelas equações \eqref{eq:ramo_ganho} a \eqref{eq:ramo_dv}.
-
-\begin{align}
-V_{dc}&=\frac{V_k}{1-d_k},\label{eq:ramo_ganho}\\
-I_k&=\frac{V_{dc}\,I_{out}}{V_k},\qquad I_{out}=\frac{V_{dc}}{R},\label{eq:ramo_I}\\
-\Delta i_k&=\frac{V_k\,d_k}{L_k\,f_s},\label{eq:ramo_di}\\
-\Delta V_{dc}&=\frac{I_{out}\,d_k}{C_{dc}\,f_s}.\label{eq:ramo_dv}
-\end{align}
-
-Das equações apresentadas,nota-se que $\Delta i_k$ depende apenas de $V_k$, $d_k$, $L_k$ e $f_s$, e não da carga, ao passo que $\Delta V_{dc}$ depende da corrente de saída.
+\begin{novobloco}
+Em regime periódico, a tensão média no indutor é nula (balanço volt-segundo). Como $v_{L_k}=V_k$ durante $d_kT_s$ e $v_{L_k}=V_k-V_{dc}$ durante o restante do período, tem-se
+\begin{equation}
+\begin{aligned}
+&V_k\,d_kT_s+(V_k-V_{dc})(1-d_k)T_s=0\\
+&\Rightarrow\;V_{dc}=\frac{V_k}{1-d_k}.
+\end{aligned}
+\label{eq:ramo_ganho}
+\end{equation}
+Desprezando as perdas, a potência entregue pela fonte é igual à consumida pela carga, cuja corrente é $I_{out}=V_{dc}/R$. Logo,
+\begin{equation}
+V_kI_k=V_{dc}\,I_{out}\;\Rightarrow\;I_k=\frac{V_{dc}\,I_{out}}{V_k}.
+\label{eq:ramo_I}
+\end{equation}
+A ondulação da corrente é a variação acumulada durante $d_kT_s$, em que a inclinação é constante e igual a $V_k/L_k$:
+\begin{equation}
+\Delta i_k=\frac{V_k}{L_k}\,d_kT_s=\frac{V_k\,d_k}{L_k\,f_s}.
+\label{eq:ramo_di}
+\end{equation}
+Nesse mesmo intervalo, o ramo está desligado do barramento e $C_{dc}$ fornece sozinho a corrente da carga, admitida constante. Assim,
+\begin{equation}
+C_{dc}\,\Delta V_{dc}=I_{out}\,d_kT_s\;\Rightarrow\;\Delta V_{dc}=\frac{I_{out}\,d_k}{C_{dc}\,f_s}.
+\label{eq:ramo_dv}
+\end{equation}
+Nota-se, portanto, que $\Delta i_k$ não depende da carga, ao passo que $\Delta V_{dc}$ é proporcional à corrente de saída.
+\end{novobloco}
 
 \subsection{Casos de análise}
 

@@ -2,39 +2,61 @@
 
 \subsection{Implementação e simulação em Simulink}
 
-A unidade de geração foi implementada em Simulink. O circuito (etapa 1) usa os blocos do \textit{Specialized Power Systems}, com as chaves $Q_1$ a $Q_6$ e o \textit{powergui} discreto (Tustin/Backward Euler) com passo $T_{sim}=1/15\ \mu$s $\approx66{,}7$ ns. Os blocos de PWM comparam as razões cíclicas com uma portadora dente-de-serra de frequência $f_s$, produzindo $s_b$, $s_c$ e $s_{pv}$. O controle, amostrado a 1 $\mu$s, reúne o \textit{feedforward} e os PI de corrente \eqref{eq:pi} e o \textit{droop} \eqref{eq:droop}. As etapas 2 e 3 implementam as equações \eqref{eq:chav} em blocos MATLAB Function, integradas com o mesmo passo $T_{sim}$: a etapa 2 recebe os sinais $s_k$ e a etapa 3 recebe $d_k$, obtido pela média móvel de $s_k$ em um período PWM. Os estados das três etapas são registrados a cada 1 $\mu$s. O degrau de carga é feito por uma chave que conecta 80 $\Omega$ em paralelo com $R$ em $t=0{,}1$ s, levando a carga de 20 para 16 $\Omega$.
+A unidade de geração foi implementada em Simulink. O circuito (etapa 1) usa os blocos do \textit{Specialized Power Systems}, com as chaves $Q_1$ a $Q_6$ e o \textit{powergui} discreto (Tustin/Backward Euler) com passo $T_{sim}=1/15\ \mu$s $\approx66{,}7$ ns. Os blocos de PWM comparam as razões cíclicas com uma portadora dente-de-serra de frequência $f_s$, produzindo $s_b$, $s_c$ e $s_{pv}$. O controle, amostrado a 1 $\mu$s, reúne o \textit{feedforward} e os PI de corrente \eqref{eq:pi} e o \textit{droop} \eqref{eq:droop}. As etapas 2 e 3 implementam as equações \eqref{eq:chav} em blocos MATLAB Function, integradas com o mesmo passo $T_{sim}$: \novo{suas entradas são detalhadas a seguir.} Os estados das três etapas são registrados a cada 1 $\mu$s. O degrau de carga é feito por uma chave que conecta 80 $\Omega$ em paralelo com $R$ em $t=0{,}1$ s, levando a carga de 20 para 16 $\Omega$.
+
+\begin{novobloco}
+Nas etapas 2 e 3, os integradores discretos (Euler explícito) resolvem, a cada passo $T_{sim}$,
+\begin{equation}
+\mathbf x[n+1]=\mathbf x[n]+T_{sim}\,\mathbf f(\mathbf x[n],\mathbf u[n]),
+\end{equation}
+em que $\mathbf f$ representa as derivadas dadas por \eqref{eq:chav}. Na etapa 2, a entrada $\mathbf u$ contém os mesmos comandos $s_k$ aplicados às chaves do circuito, como pede o enunciado. Na etapa 3, contém as razões cíclicas médias, calculadas pela média móvel de $s_k$ nas $N=T_s/T_{sim}=750$ amostras de um período:
+\begin{equation}
+\bar d_k[n]=\frac1N\sum_{m=n-N+1}^{n}s_k[m].
+\end{equation}
+\end{novobloco}
 
 Sendo assim, dois cenários foram simulados a partir do mesmo modelo, ambos partindo de $\mathbf{x}(0)=(0,\,0,\,0,\,400~\mathrm{V},\,300~\mathrm{V})$, isto é, com os indutores descarregados: um sem controle, obtido travando os limites dos saturadores nas razões cíclicas de equilíbrio, e outro em malha fechada, com os PI de corrente e o \textit{droop}.
 
 \subsection{Verificação da equivalência por simulação em 3 etapas}
 
+Em ambos os casos, a verificação comparou três etapas: o circuito chaveado (etapa 1), as equações chaveadas submetidas aos mesmos sinais PWM (etapa 2) e o modelo médio (etapa 3), este último comparado à média por período do circuito. Como as etapas 2 e 3 recebem apenas as razões cíclicas aplicadas, sem possuir malhas de controle próprias, eventuais diferenças em relação ao circuito decorrem da implementação das equações, das condições iniciais e dos métodos de integração, e não da ação do controlador. O primeiro período de chaveamento foi desconsiderado nas comparações envolvendo o modelo médio, pois a média móvel ainda está se formando.
 
-Na simulação sem controle ativado, as razões cíclicas calculadas, $d_b=0{,}5$, $d_c=0{,}25$ e $d_{pv}=0{,}375$, são mantidas constantes, a resistência de carga vale $20~\Omega$ e a simulação parte da condição inicial $\mathbf{x}(0)=(0~\mathrm{A},\,0~\mathrm{A},\,0~\mathrm{A},\,400~\mathrm{V},\,300~\mathrm{V})$. A janela de simulação é de $0{,}45$ s. Como não há regulação da tensão do barramento, $v_{dc}$ apresenta oscilações decorrentes da dinâmica dos indutores e do capacitor $C_{dc}$, enquanto as correntes dos indutores evoluem livremente, sem uma ação de controle que promova sua estabilização. A Figura~\ref{fig:equiv1} apresenta a comparação entre as etapas de simulação, enquanto a Figura~\ref{fig:scope1} apresenta os sinais originais registrados no \textit{Scope}.
+\begin{novobloco}
+Para quantificar a comparação, sejam $x^{(1)}$, $x^{(2)}$ e $x^{(3)}$ uma mesma grandeza nas três etapas, $\bar x^{(1)}$ a média móvel de $x^{(1)}$ em um período e $N_t$ o número de amostras após o primeiro período. Definem-se o erro máximo entre as etapas 1 e 2 e o erro RMS entre a média do circuito e o modelo médio:
+\begin{equation}
+\begin{aligned}
+e_{max}&=\max_n\big|x^{(1)}[n]-x^{(2)}[n]\big|,\\
+e_{RMS}&=\sqrt{\frac1{N_t}\sum_n\big(\bar x^{(1)}[n]-x^{(3)}[n]\big)^2}.
+\end{aligned}
+\end{equation}
+\end{novobloco}
 
-\begin{figure}[H]
+\textbf{Sem controle.} As razões cíclicas calculadas, $d_b=0{,}5$, $d_c=0{,}25$ e $d_{pv}=0{,}375$, são mantidas constantes, a resistência de carga vale $20~\Omega$ e a simulação parte da condição inicial $\mathbf{x}(0)=(0~\mathrm{A},\,0~\mathrm{A},\,0~\mathrm{A},\,400~\mathrm{V},\,300~\mathrm{V})$. A janela de simulação é de $0{,}45$ s. Como não há regulação da tensão do barramento, $v_{dc}$ apresenta oscilações decorrentes da dinâmica dos indutores e do capacitor $C_{dc}$, enquanto as correntes dos indutores evoluem livremente, sem uma ação de controle que promova sua estabilização. A Figura~\ref{fig:equiv1} apresenta a comparação entre as etapas de simulação, enquanto a Figura~\ref{fig:scope1} apresenta os sinais originais registrados no \textit{Scope}.
+
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{fig06_sem_controle_etapas.pdf}
 \caption{Sem controle: circuito (etapa 1), equações chaveadas (etapa 2), média por período e modelo médio (etapa 3) para $i_b$, $i_c$ e $v_{dc}$.}
 \label{fig:equiv1}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{fig07_sem_controle_scope.pdf}
 \caption{Sem controle: sinais do \textit{Scope} ($v_{dc}$, correntes dos indutores e $v_c$).}
 \label{fig:scope1}
 \end{figure}
 
-Ademais, a simulação com controle implementado parte do mesmo $\mathbf{x}(0)$. Na partida, com os indutores descarregados, as correntes chegam às referências do \textit{droop} em cerca de 3 ms, com $v_{dc}$ entre 390 V e 405 V nesse intervalo, e o sistema atinge (20; 0; 16) A e 400 V bem antes do degrau. Em $t=0{,}1$ s, a resistência de carga passa de $20~\Omega$ para $16~\Omega$; a queda de $v_{dc}$ eleva, por \eqref{eq:droop}, as referências das três correntes, e a tensão se acomoda em cerca de 2 ms no valor previsto por \eqref{eq:balanco_droop}, $V_f=397{,}33$ V, com $(I_b,I_c,I_{pv})=(22{,}7;\,2{,}7;\,18{,}1)$ A. Como o ultracapacitor passa a fornecer corrente em regime, $v_c$ decresce de 300 V para cerca de 290,6 V até $t=0{,}45$ s. A Figura~\ref{fig:equiv2} apresenta a comparação entre as etapas de simulação, e a Figura~\ref{fig:scope2} mostra $v_{dc}$, a tensão de regime indicada pela característica \textit{droop}, as correntes dos indutores e $v_c$.
+\textbf{Com controle.} A simulação com controle parte do mesmo $\mathbf{x}(0)$. Na partida, com os indutores descarregados, as razões cíclicas saturam brevemente; as correntes chegam às referências do \textit{droop} em cerca de 3 ms, com $v_{dc}$ entre 390 V e 405 V nesse intervalo, e o sistema atinge (20; 0; 16) A e 400 V bem antes do degrau. Em $t=0{,}1$ s, a resistência de carga passa de $20~\Omega$ para $16~\Omega$; a queda de $v_{dc}$ eleva, por \eqref{eq:droop}, as referências das três correntes, e a tensão se acomoda em cerca de 2 ms no valor previsto por \eqref{eq:balanco_droop}, $V_f=397{,}33$ V, com $(I_b,I_c,I_{pv})=(22{,}7;\,2{,}7;\,18{,}1)$ A. Como o ultracapacitor passa a fornecer corrente em regime, $v_c$ decresce de 300 V para cerca de 290,6 V até $t=0{,}45$ s. A Figura~\ref{fig:equiv2} apresenta a comparação entre as etapas de simulação, e a Figura~\ref{fig:scope2} mostra $v_{dc}$, a tensão de regime indicada pela característica \textit{droop}, as correntes dos indutores e $v_c$.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{fig08_com_controle_etapas.pdf}
 \caption{Com controle: circuito (etapa 1), equações chaveadas (etapa 2), média por período e modelo médio (etapa 3) para $i_b$, $i_c$, $i_{pv}$ e $v_{dc}$.}
 \label{fig:equiv2}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{fig09_com_controle_sinais.pdf}
 \caption{Com controle: $v_{dc}$, tensão de regime do \textit{droop} ($v_{dc}^{\star}$), correntes dos indutores e $v_c$.}
@@ -43,9 +65,9 @@ Ademais, a simulação com controle implementado parte do mesmo $\mathbf{x}(0)$.
 
 A Tabela~\ref{tab:erros} quantifica as diferenças nos dois casos, por meio do erro máximo absoluto entre as etapas 1 e 2 e do erro quadrático médio (RMS) entre a média por período do circuito e o modelo médio. A proximidade entre as curvas dessas duas etapas evidencia que as equações chaveadas reproduzem adequadamente o comportamento do circuito, tanto em malha aberta quanto em malha fechada, inclusive durante o degrau de carga.
 
-Na comparação entre a média por período do circuito e o modelo médio, observa-se uma boa correspondência entre as componentes de baixa frequência. As diferenças são decorrentes da aproximação por médias e da frequência PWM finita, uma vez que o modelo médio não reproduz as ondulações de alta frequência associadas ao chaveamento. No caso sem controle, as etapas apresentam comportamentos oscilatórios semelhantes, acompanhando a dinâmica natural do sistema. Já no caso com controle, $v_{dc}$ converge ao valor imposto pela característica \textit{droop} e as três correntes passam a novos patamares, na proporção definida pelas resistências virtuais; o ultracapacitor, cuja referência é nula em 400 V, passa a fornecer 2,7 A após o degrau. Com controle, o modelo médio recebe as razões cíclicas calculadas a partir das grandezas do circuito, sem fechar a malha sobre os próprios estados; por isso, após a partida ele exibe em $v_{dc}$ uma oscilação de até cerca de 2 V e 85 Hz, que se amortece até $t\approx0{,}1$ s (modo $-24{,}88\pm j536{,}09$ da malha aberta), e, após o degrau, a partilha entre $i_b$ e $i_{pv}$ deriva lentamente ($i_b$ do modelo médio termina acima e $i_{pv}$ abaixo dos valores do circuito), pois, com razões cíclicas impostas, essa partilha corresponde ao autovalor nulo do modelo e acumula as pequenas diferenças entre as razões cíclicas aplicadas e as médias. É essa diferença que eleva o RMS de $i_b$ e $i_{pv}$ na Tabela~\ref{tab:erros}, enquanto $v_{dc}$ e $v_c$ permanecem próximos do circuito. Dessa forma, os resultados confirmam a equivalência entre as representações do sistema e o funcionamento esperado da estratégia de controle.
+Na comparação entre a média por período do circuito e o modelo médio, observa-se uma boa correspondência entre as componentes de baixa frequência. As diferenças são decorrentes da aproximação por médias e da frequência PWM finita, uma vez que o modelo médio não reproduz as ondulações de alta frequência associadas ao chaveamento. No caso sem controle, as etapas apresentam comportamentos oscilatórios semelhantes, acompanhando a dinâmica natural do sistema. Já no caso com controle, $v_{dc}$ converge ao valor imposto pela característica \textit{droop} e as três correntes passam a novos patamares, na proporção definida pelas resistências virtuais; o ultracapacitor, cuja referência é nula em 400 V, passa a fornecer 2,7 A após o degrau. Com controle, o modelo médio recebe as razões cíclicas calculadas a partir das grandezas do circuito, sem fechar a malha sobre os próprios estados; por isso, após a partida ele exibe em $v_{dc}$ uma oscilação de até cerca de 2 V e 85 Hz, que se amortece até $t\approx0{,}1$ s (modo $-24{,}88\pm j536{,}09$ da malha aberta), e, após o degrau, a partilha entre $i_b$ e $i_{pv}$ deriva lentamente ($i_b$ do modelo médio termina acima e $i_{pv}$ abaixo dos valores do circuito), pois, com razões cíclicas impostas, essa partilha corresponde ao autovalor nulo do modelo e acumula as pequenas diferenças entre as razões cíclicas aplicadas e as médias. É essa deriva que eleva o RMS de $i_b$ e $i_{pv}$ na Tabela~\ref{tab:erros}, enquanto $v_{dc}$ e $v_c$ permanecem próximos do circuito. Dessa forma, os resultados confirmam a equivalência entre as representações do sistema e o funcionamento esperado da estratégia de controle.
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{Erros entre as etapas de simulação, sem e com controle.}
 \label{tab:erros}
@@ -67,6 +89,7 @@ $v_c$ [V]    & 0,1656 & 0,165 & 0,0525 & 0,103 \\
 \end{table}
 
 \subsection{Impedância, admitância e autovalores}
+\label{sec:impedancia}
 
 Tendo em vista que, para uma única resistência fixa, a relação $\hat v_{dc}/\hat i_R=R$ corresponde apenas à lei de Ohm e não à impedância dinâmica de interesse, introduz-se a corrente incremental $\hat i_\ell$ extraída do barramento, conservando-se $R=20\ \Omega$ como carga nominal. Define-se, então,
 \begin{align}
@@ -74,26 +97,147 @@ G_{vi}(s)&=\frac{\hat v_{dc}(s)}{\hat i_\ell(s)},\\
 Z_{out}(s)&=-G_{vi}(s),\\
 Y_{out}(s)&=\frac{1}{Z_{out}(s)}.
 \end{align}
-
-Linearizando as equações com razões cíclicas fixas e baterias de tensão constante, as correntes incrementais são $\hat i_b=-\alpha_b\hat v_{dc}/(L_bs)$, $\hat i_{pv}=-\alpha_{pv}\hat v_{dc}/(L_{pv}s)$ e $\hat i_c=-\alpha_cs\,\hat v_{dc}/(L_cs^2+1/C)$, de modo que a admitância é a apresnetada na equação \eqref{eq:Y}.
+\begin{novobloco}
+Com razões cíclicas fixas ($\hat{\mathbf d}=\mathbf 0$ em \eqref{eq:lin}) e baterias de tensão constante, os ramos das baterias obedecem a $L_ks\,\hat i_k=-\alpha_k\hat v_{dc}$. No ramo $c$, combinam-se $L_cs\,\hat i_c=\hat v_c-\alpha_c\hat v_{dc}$ e $Cs\,\hat v_c=-\hat i_c$. Assim, as correntes incrementais são
+\begin{equation}
+\begin{aligned}
+\hat i_b&=-\frac{\alpha_b}{L_bs}\,\hat v_{dc},\qquad \hat i_{pv}=-\frac{\alpha_{pv}}{L_{pv}s}\,\hat v_{dc},\\
+\hat i_c&=-\frac{\alpha_cs}{L_cs^2+1/C}\,\hat v_{dc}.
+\end{aligned}
+\end{equation}
+Substituindo-as na equação do barramento, $C_{dc}s\,\hat v_{dc}=\sum_k\alpha_k\hat i_k-\hat v_{dc}/R-\hat i_\ell$, e isolando $-\hat i_\ell/\hat v_{dc}$, obtém-se a admitância
 \begin{equation}
 Y_{out}(s)=C_{dc}s+\frac1R+\frac{\alpha_b^2}{L_bs}+\frac{\alpha_{pv}^2}{L_{pv}s}+\frac{\alpha_c^2s}{L_cs^2+1/C}.
 \label{eq:Y}
 \end{equation}
-
-Substituindo $\alpha_b=0{,}5$, $\alpha_c=0{,}75$ e $\alpha_{pv}=0{,}625$, tem-se:
+Substituem-se então $\alpha_b=0{,}5$, $\alpha_c=0{,}75$ e $\alpha_{pv}=0{,}625$, somando os dois termos em $1/s$ ($73{,}53+65{,}10=138{,}63$):
 \begin{equation}
 Y_{out}(s)=0{,}001s+0{,}05+\frac{138{,}63}{s}+\frac{0{,}5625\,s}{0{,}0038s^2+10}.
 \end{equation}
+O termo em $1/s$ mostra que, com razões cíclicas fixas, as baterias se comportam como fontes de tensão ideais vistas através dos indutores e, por isso, $|Z_{out}|\to0$ em baixa frequência.
+\end{novobloco}
 
-Para as malhas fechadas, forma-se o vetor aumentado de oito estados $[i_b,\,i_c,\,i_{pv},\,v_{dc},\,v_c,\,\xi_b,\,\xi_c,\,\xi_{pv}]^\top$, cujo jacobiano $\mathbf{A}_{cl}$ é calculado no ponto permanente, e a impedância é obtida por
+Para a malha fechada, forma-se o vetor aumentado de oito estados
 \begin{equation}
-Z_{cl}(s)=-\mathbf{C}_v\,(s\mathbf{I}-\mathbf{A}_{cl})^{-1}\mathbf{B}_\ell,
+\mathbf{x}=[i_b,\,i_c,\,i_{pv},\,v_{dc},\,v_c,\,\xi_b,\,\xi_c,\,\xi_{pv}]^\top,
 \end{equation}
+em que $\xi_k$ é o estado do integrador do PI de corrente do ramo $k$. A linearização do sistema não linear em torno do ponto de operação permanente fornece o modelo incremental
+\begin{equation}
+\dot{\hat{\mathbf{x}}}=\mathbf{A}_{cl}\,\hat{\mathbf{x}}+\mathbf{B}_\ell\,\hat i_\ell,\qquad
+\hat v_{dc}=\mathbf{C}_v\,\hat{\mathbf{x}}.
+\label{eq:ss_cl}
+\end{equation}
+O ponto de operação é $V_{dc}=400$~V, $V_c=300$~V, $(I_b,I_c,I_{pv})=(20,\,0,\,16)$~A e $R=20\ \Omega$, com $(r_b,r_c,r_{pv})=(1,\,1,\,1{,}25)\ \Omega$ e os ganhos da Tabela~\ref{tab:ganhos}.
 
-Nessa equação, $\mathbf{C}_v$ seleciona $v_{dc}$. A Figura~\ref{fig:Z} e a Tabela~\ref{tab:Z} comparam as impedâncias com e sem controle. Nota-se que, com razões cíclicas fixas, existem ressonâncias agudas em torno de 6 Hz e de 85 Hz, as quais desaparecem com o controle: em malha fechada, a impedância é praticamente constante e igual a cerca de 0,54 $\Omega$ até algumas centenas de hertz, que é a resistência equivalente prevista em \eqref{eq:polo_droop}, ou seja, o efeito das resistências virtuais do \textit{droop}. Acima de cerca de 1 kHz, as duas curvas coincidem, pois a impedância passa a ser dominada pelo capacitor $C_{dc}$.
+A matriz $\mathbf{A}_{cl}$ ($8\times8$) é a matriz de estados de malha fechada, isto é, a Jacobiana que descreve como as perturbações dos estados evoluem já com o \textit{droop}, os PI e o \textit{feedforward} atuando. Como o \textit{feedforward} cancela o acoplamento das tensões nas equações dos indutores, para cada ramo $k\in\{b,c,pv\}$ tem-se
+\begin{align}
+\dot{\hat i}_k&=-a\,\hat i_k-\frac{a}{r_k}\hat v_{dc}+b\,\hat\xi_k, \label{eq:lin_i}\\
+\dot{\hat\xi}_k&=-\hat i_k-\frac{1}{r_k}\hat v_{dc}, \label{eq:lin_xi}
+\end{align}
+em que $a=V_{dc}K_{pi,k}/L_k=2\zeta\omega_{ni}=8884{,}4$~s$^{-1}$ e $b=V_{dc}K_{ii,k}/L_k=\omega_{ni}^2=39{,}48\times10^6$~s$^{-2}$ são iguais para os três ramos. Já a equação do barramento é
+\begin{equation}
+\begin{split}
+C_{dc}\,\dot{\hat v}_{dc}={}&\sum_k(\alpha_k+I_kK_{pi,k})\,\hat i_k-\sum_k I_kK_{ii,k}\,\hat\xi_k\\
+&+\left[\sum_k I_k\left(\frac{K_{pi,k}}{r_k}-\frac{V_k}{V_{dc}^2}\right)-\frac1R\right]\hat v_{dc}\\
+&+\frac{I_c}{V_{dc}}\,\hat v_c-\hat i_\ell,
+\end{split}
+\label{eq:lin_v}
+\end{equation}
+com $V_k$ a tensão da fonte do ramo, e o ultracapacitor obedece a $C\,\dot{\hat v}_c=-\hat i_c$. Reunindo essas equações na ordem dos estados, obtém-se
+\begin{equation}
+\mathbf{A}_{cl}=
+\begin{bmatrix}
+\mathbf{A}_{11} & \mathbf{A}_{12}\\
+\mathbf{A}_{21} & \mathbf{0}_{3\times3}
+\end{bmatrix},
+\label{eq:Acl}
+\end{equation}
+com os blocos
+\begin{equation}
+\setlength{\arraycolsep}{3pt}
+\mathbf{A}_{11}=
+\begin{bmatrix}
+-a & 0 & 0 & -a/r_b & 0\\
+0 & -a & 0 & -a/r_c & 0\\
+0 & 0 & -a & -a/r_{pv} & 0\\
+\beta_b & \beta_c & \beta_{pv} & \gamma & \nu\\
+0 & -1/C & 0 & 0 & 0
+\end{bmatrix},
+\end{equation}
+\begin{equation}
+\mathbf{A}_{12}=
+\begin{bmatrix}
+b & 0 & 0\\
+0 & b & 0\\
+0 & 0 & b\\
+-\delta_b & -\delta_c & -\delta_{pv}\\
+0 & 0 & 0
+\end{bmatrix},
+\end{equation}
+\begin{equation}
+\mathbf{A}_{21}=
+\begin{bmatrix}
+-1 & 0 & 0 & -1/r_b & 0\\
+0 & -1 & 0 & -1/r_c & 0\\
+0 & 0 & -1 & -1/r_{pv} & 0
+\end{bmatrix},
+\end{equation}
+em que
+\begin{align}
+\beta_k&=\frac{\alpha_k+I_kK_{pi,k}}{C_{dc}},\qquad
+\delta_k=\frac{I_kK_{ii,k}}{C_{dc}},\\
+\gamma&=\frac{1}{C_{dc}}\left[\sum_k I_k\left(\frac{K_{pi,k}}{r_k}-\frac{V_k}{V_{dc}^2}\right)-\frac1R\right],\\
+\nu&=\frac{I_c}{V_{dc}C_{dc}}.
+\end{align}
+No ponto de operação nominal, $I_c=0$ e, portanto, $\nu=\delta_c=0$.
+Em $\mathbf{A}_{cl}$, as linhas 1 a 3 correspondem às correntes dos indutores, a linha 4 à tensão do barramento, a linha 5 à tensão do ultracapacitor e as linhas 6 a 8 aos integradores.
 
-\begin{figure}[H]
+A matriz $\mathbf{B}_\ell$ ($8\times1$) é a matriz de entrada da perturbação de carga e indica em quais estados a corrente $\hat i_\ell$ atua. Como essa corrente é extraída apenas do nó do capacitor $C_{dc}$, somente a quarta posição é não nula, com valor $-1/C_{dc}$. A matriz $\mathbf{C}_v$ ($1\times8$) é a matriz de saída, que seleciona $v_{dc}$ entre os oito estados:
+\begin{align}
+\mathbf{B}_\ell&=[0,\;0,\;0,\;-1/C_{dc},\;0,\;0,\;0,\;0]^\top,\\
+\mathbf{C}_v&=[0,\;0,\;0,\;1,\;0,\;0,\;0,\;0].
+\end{align}
+
+A função $Z_{cl}(s)$ é a impedância de saída de malha fechada, ou seja, a impedância dinâmica vista pela carga no barramento. Ela mede, em cada frequência, quanto a tensão $v_{dc}$ cai para uma perturbação na corrente extraída, $Z_{cl}(s)=-\hat v_{dc}(s)/\hat i_\ell(s)$. Aplicando a transformada de Laplace em \eqref{eq:ss_cl} com condições iniciais nulas, resulta
+\begin{equation}
+\begin{split}
+Z_{cl}(s)&=-\mathbf{C}_v\,(s\mathbf{I}-\mathbf{A}_{cl})^{-1}\mathbf{B}_\ell\\
+&=\frac{1}{C_{dc}}\left[(s\mathbf{I}-\mathbf{A}_{cl})^{-1}\right]_{44},
+\end{split}
+\label{eq:Zcl}
+\end{equation}
+em que $\mathbf{I}$ é a matriz identidade $8\times8$, $s$ é a variável complexa de Laplace e o índice $44$ indica o elemento da quarta linha e quarta coluna.
+
+Esse elemento pode ser obtido analiticamente. De \eqref{eq:lin_i} e \eqref{eq:lin_xi}, as três malhas de corrente têm a mesma forma:
+\begin{equation}
+\hat i_k=-\frac{T(s)}{r_k}\,\hat v_{dc},\qquad
+T(s)=\frac{as+b}{s^2+as+b}.
+\end{equation}
+Substituindo em \eqref{eq:lin_v}, a admitância de malha fechada é
+\begin{equation}
+\begin{split}
+Y_{cl}(s)=\frac{1}{Z_{cl}(s)}={}&C_{dc}s+\frac1R+\sum_k\frac{I_kV_k}{V_{dc}^2}\\
+&+T(s)\sum_k\left(\frac{\alpha_k}{r_k}-\frac{I_kL_k}{V_{dc}\,r_k}\,s\right),
+\end{split}
+\end{equation}
+que, com os valores numéricos, torna-se
+\begin{equation}
+\begin{split}
+Y_{cl}(s)={}&0{,}001s+0{,}1\\
+&+(1{,}75-3{,}62\times10^{-4}s)\\
+&\times\frac{8884{,}4s+39{,}48\times10^6}{s^2+8884{,}4s+39{,}48\times10^6}.
+\end{split}
+\end{equation}
+Invertendo essa expressão, obtém-se
+\begin{equation}
+\resizebox{0.89\columnwidth}{!}{$\displaystyle
+Z_{cl}(s)=\frac{1000\,(s^2+8884{,}4s+39{,}48\times10^6)}{s^3+5768{,}3s^2+41{,}62\times10^6s+73{,}04\times10^9}\ [\Omega]$}
+\label{eq:Zcl_num}
+\end{equation}
+Em regime permanente, $Z_{cl}(0)=0{,}5405\ \Omega$. Os polos de \eqref{eq:Zcl_num} são $-1804{,}7\pm j5529{,}4$ e $-2158{,}8$; os outros cinco autovalores de $\mathbf{A}_{cl}$ se cancelam e não aparecem na impedância.
+
+A Figura~\ref{fig:Z} e a Tabela~\ref{tab:Z} comparam as impedâncias com e sem controle. Nota-se que, com razões cíclicas fixas, existem ressonâncias agudas em torno de 6 Hz e de 85 Hz, as quais desaparecem com o controle: em malha fechada, a impedância é praticamente constante e igual a cerca de 0,54 $\Omega$ até algumas centenas de hertz, que é a resistência equivalente prevista em \eqref{eq:polo_droop}, ou seja, o efeito das resistências virtuais do \textit{droop}. \novo{Fora das ressonâncias, porém, a impedância da malha aberta é menor: abaixo de cerca de 25 Hz (exceto em torno de 6 Hz), porque as baterias com razão cíclica fixa impõem $v_{dc}$, e entre cerca de 0,4 e 5 kHz. O controle, portanto, troca os picos de ressonância por uma impedância praticamente resistiva e bem amortecida.} Acima de cerca de 5 kHz, as duas curvas praticamente coincidem, pois a impedância passa a ser dominada pelo capacitor $C_{dc}$.
+\begin{figure}[!htb]
 \centering
 % A figura original (241 x 229 pt) traz o rótulo "[dB#]" (Ω não renderizado
 % pelo MATLAB); a sobreposição abaixo o substitui por "[dBΩ]".
@@ -108,7 +252,7 @@ Nessa equação, $\mathbf{C}_v$ seleciona $v_{dc}$. A Figura~\ref{fig:Z} e a Tab
 \label{fig:Z}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[!htb]
 \centering
 \caption{$|Z_{out}|$ em malha aberta (razões cíclicas fixas) e em malha fechada}
 \label{tab:Z}
@@ -126,9 +270,36 @@ $f$ [Hz] & Razões fixas [$\Omega$] & Controle [$\Omega$] \\
 \end{tabular}
 \end{table}
 
-Os autovalores do sistema com razões cíclicas fixas são $-24{,}88\pm j536{,}09$, $-0{,}119\pm j35{,}59$ e $0$. Em malha fechada, com os oito estados, obtêm-se $-4442{,}2\pm j4443{,}6$ (dois pares, associados às malhas de corrente), $-1804{,}7\pm j5529{,}4$, $-2158{,}8$ e $0$, apresentados na Figura~\ref{fig:eig}. O autovalor nulo está associado à ausência de regulação explícita do nível de energia do ultracapacitor, pois nenhuma malha impõe $v_c$: após um aumento de carga, o ultracapacitor continua fornecendo corrente e $v_c$ não retorna a um único valor permanente. Os demais modos possuem parte real negativa, e os modos pouco amortecidos da malha aberta, com parte real de $-0{,}119$, passam a ter amortecimento adequado; o par menos amortecido, $-1805\pm j5529$ ($\zeta\approx0{,}31$, cerca de 926 Hz), resulta da interação entre o \textit{droop} e as malhas de corrente. 
+Os autovalores do sistema com razões cíclicas fixas são $-24{,}88\pm j536{,}09$, $-0{,}119\pm j35{,}59$ e $0$. Em malha fechada, com os oito estados, obtêm-se $-4442{,}2\pm j4443{,}6$ (dois pares, associados às malhas de corrente), $-1804{,}7\pm j5529{,}4$, $-2158{,}8$ e $0$, apresentados na Figura~\ref{fig:eig}. O autovalor nulo está associado à ausência de regulação explícita do nível de energia do ultracapacitor, pois nenhuma malha impõe $v_c$: após um aumento de carga, o ultracapacitor continua fornecendo corrente e $v_c$ não retorna a um único valor permanente. Os demais modos possuem parte real negativa, e os modos pouco amortecidos da malha aberta, com parte real de $-0{,}119$, passam a ter amortecimento adequado; o par menos amortecido, $-1805\pm j5529$ ($\zeta\approx0{,}31$, frequência natural de cerca de 926 Hz), resulta da interação entre o \textit{droop} e as malhas de corrente. Contudo, não é correto afirmar estabilidade assintótica de todos os estados sem uma malha adicional de recuperação do estado de carga.
 
-\begin{figure}[H]
+\begin{novobloco}
+A Tabela~\ref{tab:modos} detalha esses autovalores pela frequência natural $f_n=|\lambda|/(2\pi)$ e pelo amortecimento $\zeta=-\operatorname{Re}\lambda/|\lambda|$. Os dois pares das malhas de corrente têm $f_n=1000$ Hz e $\zeta=0{,}707$, exatamente os valores de projeto de \eqref{eq:ganhos}. São modos em que as perturbações das correntes se compensam entre os ramos sem alterar $v_{dc}$ e, por isso, se cancelam em \eqref{eq:Zcl_num}. Já os pares de malha aberta, em 5,66 Hz ($\zeta=0{,}003$) e 85,4 Hz ($\zeta=0{,}046$), correspondem às ressonâncias da Figura~\ref{fig:Z}.
+\end{novobloco}
+
+\begin{table}[!htb]
+\centering
+\caption{\novo{Frequência natural e amortecimento dos autovalores}}
+\label{tab:modos}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccl}
+\toprule
+Autovalor [s$^{-1}$] & $f_n$ [Hz] & $\zeta$ & Associação\\
+\midrule
+\multicolumn{4}{l}{\emph{Malha aberta (5 estados)}}\\
+$-24{,}88\pm j536{,}09$ & 85,4 & 0,046 & $C_{dc}$ e indutores\\
+$-0{,}119\pm j35{,}59$ & 5,66 & 0,003 & $C$, $L_c$ e baterias\\
+$0$ & -- & -- & partilha $i_b$/$i_{pv}$\\
+\midrule
+\multicolumn{4}{l}{\emph{Malha fechada (8 estados)}}\\
+$-4442{,}2\pm j4443{,}6$ (2$\times$) & 1000 & 0,707 & malhas de corrente\\
+$-1804{,}7\pm j5529{,}4$ & 925,7 & 0,310 & \emph{droop} + corrente\\
+$-2158{,}8$ & 343,6 & 1 & barramento\\
+$0$ & -- & -- & energia de $C$ ($v_c$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{fig11_autovalores.pdf}
 \caption{Autovalores dos modelos linearizados em malha aberta (5 estados) e fechada (8 estados).}

@@ -1,0 +1,385 @@
+\section{Desenvolvimento}
+
+\subsection{Estados de condução e formas de onda}
+
+Para a análise dos circuitos, adota-se $v_{dc}>0$, com as correntes $i_b$, $i_c$ e $i_{pv}$ orientadas dos armazenadores para os braços e a corrente $i_R$ orientada do barramento para a carga. Ademais, para cada braço $k\in\{b,c,pv\}$, define-se $s_k=1$ quando a chave inferior conduz ($Q_2$, $Q_6$ ou $Q_4$) e $s_k=0$ quando a chave superior conduz ($Q_1$, $Q_5$ ou $Q_3$). Como as chaves de um mesmo braço são complementares, $d_k=\overline{s_k}$ representa a razão cíclica da chave inferior, e $\alpha_k=1-s_k$ define a tensão do ponto médio, $v_{m,k}=\alpha_k v_{dc}$. Aplicando as leis de Kirchhoff, as tensões nos indutores resultam 
+nas equações \eqref{eq:vL}.
+\begin{align}
+v_{L_b}&=V_b-\alpha_b v_{dc},\nonumber\\
+v_{L_c}&=v_c-\alpha_c v_{dc},\label{eq:vL}\\
+v_{L_{pv}}&=V_{pv}-\alpha_{pv} v_{dc}.\nonumber
+\end{align}
+
+Dessa forma, com a chave inferior ligada o indutor é submetido a $V_k$ e, com a superior ligada, a $V_k-v_{dc}$.
+Outrossim, o circuito permite 8 estados e todos estão listados na Tabela~\ref{tab:estados}.
+
+\begin{table}[H]
+\centering
+\caption{Topologias de condução ($s_bs_cs_{pv}$)}
+\label{tab:estados}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llll}
+\toprule
+$s_bs_cs_{pv}$ & Chaves ON & Braços no barramento & $C_{dc}\dot v_{dc}$ \\
+\midrule
+000 & $Q_1,Q_5,Q_3$ & $b,c,pv$ & $i_b+i_c+i_{pv}-i_R$ \\
+001 & $Q_1,Q_5,Q_4$ & $b,c$ & $i_b+i_c-i_R$ \\
+010 & $Q_1,Q_6,Q_3$ & $b,pv$ & $i_b+i_{pv}-i_R$ \\
+011 & $Q_1,Q_6,Q_4$ & $b$ & $i_b-i_R$ \\
+100 & $Q_2,Q_5,Q_3$ & $c,pv$ & $i_c+i_{pv}-i_R$ \\
+101 & $Q_2,Q_5,Q_4$ & $c$ & $i_c-i_R$ \\
+110 & $Q_2,Q_6,Q_3$ & $pv$ & $i_{pv}-i_R$ \\
+111 & $Q_2,Q_6,Q_4$ & nenhum & $-i_R$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os circuitos equivalentes dos oito estados são apresentados na Figura~\ref{fig:oito_estados}; nela, as chaves são representadas como ideais (fechadas em traço preto e abertas em cinza). Com a chave inferior fechada ($s_k=1$), a fonte e o indutor do ramo formam uma malha isolada do barramento, e o indutor é carregado por $V_k$; com a chave superior fechada ($s_k=0$), o ramo é conectado ao nó de $C_{dc}$ e $R$ e sua corrente passa a compor $C_{dc}\dot v_{dc}$, conforme a última coluna da Tabela~\ref{tab:estados}. No estado 111, portanto, o capacitor $C_{dc}$ alimenta sozinho a carga, enquanto no estado 000 os três ramos entregam corrente ao barramento.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth,page=1]{fig_oito_estados.pdf}
+\caption{Circuitos equivalentes dos oito estados de condução ($s_bs_cs_{pv}$): estados (a) a (d).}
+\label{fig:oito_estados}
+\end{figure}
+
+\begin{figure}[H]
+\ContinuedFloat
+\centering
+\includegraphics[width=\columnwidth,page=2]{fig_oito_estados.pdf}
+\caption{(Continuação) Circuitos equivalentes dos oito estados de condução ($s_bs_cs_{pv}$): estados (e) a (h).}
+\end{figure}
+
+Em cada intervalo, a derivada da corrente do indutor vale $V_k/L_k$ com a chave inferior ligada e $(V_k-V_{dc})/L_k$ com a superior ligada. Consequentemente, a tensão $v_{L_k}$ é uma onda retangular de dois níveis, a corrente $i_k$ é aproximadamente triangular, a corrente no capacitor do barramento é pulsada e a tensão $v_{dc}$, por ser sua integral, exibe ondulação em dente de serra por partes. A tensão do ultracapacitor, por sua vez, é a integral de $-i_c/C$, decrescendo na descarga e crescendo na recarga. Em regime periódico, impondo valor médio nulo para $v_{L_k}$, obtém-se a equação \eqref{eq:ganho}.
+\begin{equation}
+V_{dc}=\frac{V_b}{1-d_b}=\frac{V_{pv}}{1-d_{pv}}=\frac{V_c}{1-d_c},
+\label{eq:ganho}
+\end{equation}
+
+Sendo a última igualdade apenas quase-estacionária, pois $v_c$ varia ao longo da descarga. A ondulação pico a pico da corrente em cada ramo é dada pela equação \eqref{eq:dI}.
+\begin{equation}
+\Delta i_{L_k}=\frac{V_k\,d_k}{L_k\,f_s}.
+\label{eq:dI}
+\end{equation}
+
+\begin{novobloco}
+\textbf{Corrente nos indutores.} Tomando $t=0$ no início do período e chamando de $I_k$ a corrente média, a corrente em cada indutor é
+\begin{equation}
+i_k(t)=\begin{cases}
+I_k-\dfrac{\Delta i_k}{2}+\dfrac{V_k}{L_k}\,t, & 0\le t<d_kT_s,\\[8pt]
+I_k+\dfrac{\Delta i_k}{2}-\dfrac{V_{dc}-V_k}{L_k}\,\tau, & 0\le\tau<(1-d_k)T_s,
+\end{cases}
+\end{equation}
+com $\tau=t-d_kT_s$, isto é, uma onda triangular com $I_{k,max}=I_k+\Delta i_k/2$ e $I_{k,min}=I_k-\Delta i_k/2$. Como a operação é síncrona, a corrente pode ficar negativa em parte do período sem que o conversor saia do MCC; isso ocorre no ramo $c$ quando $I_c\approx0$.
+
+\textbf{Tensão nos indutores.} Por \eqref{eq:vL}, $v_{L_k}$ alterna entre $V_k$ (chave inferior ligada) e $V_k-V_{dc}$ (chave superior ligada). Com $V_{dc}=400$ V, os níveis são os da Tabela~\ref{tab:niveis}, e em cada ramo a área positiva $V_kd_kT_s$ é igual à negativa $(V_{dc}-V_k)(1-d_k)T_s$.
+\end{novobloco}
+
+\begin{table}[!htb]
+\centering
+\caption{\novo{Níveis da tensão nos indutores com $V_{dc}=400$ V}}
+\label{tab:niveis}
+\color{red}
+\begin{tabular}{lcccc}
+\toprule
+Ramo & $d_k$ & $s_k=1$ [V] & $s_k=0$ [V] & $\Delta i_k$ [A]\\
+\midrule
+$b$ & 0,5 & $+200$ & $-200$ & 1,471\\
+$c$ & 0,25 & $+300$ & $-100$ & 0,987\\
+$pv$ & 0,375 & $+250$ & $-150$ & 0,781\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{novobloco}
+\textbf{Ramo LC do ultracapacitor.} No ramo $c$, $L_c$ e $C$ estão em série, de modo que $i_C=C\,\dot v_c=-i_{L_c}$. Decompondo $i_{L_c}=I_c+\tilde\imath_c$, a componente média $I_c$ produz a variação lenta $\dot v_c=-I_c/C$ (descarga para $I_c>0$, recarga para $I_c<0$), e a componente triangular $\tilde\imath_c$ produz uma ondulação de $v_c$ em arcos de parábola, pois a integral de uma reta é uma parábola. A variação de carga entre um mínimo e um máximo de $v_c$ é a área do triângulo em que $\tilde\imath_c$ tem um único sinal, de base $T_s/2$ e altura $\Delta i_c/2$:
+\begin{equation}
+\begin{aligned}
+\Delta Q&=\frac12\cdot\frac{T_s}{2}\cdot\frac{\Delta i_c}{2}=\frac{\Delta i_c}{8f_s},\\
+\Delta v_c&=\frac{\Delta Q}{C}=\frac{\Delta i_c}{8Cf_s}=\frac{0{,}987}{8\cdot0{,}1\cdot20000}\approx62\ \mu\text{V}.
+\end{aligned}
+\label{eq:dvc}
+\end{equation}
+Essa ondulação é desprezível diante da variação causada pela corrente média, o que se vê na Figura~\ref{fig:ap_ultracap}: em três períodos, $v_c$ cai cerca de 0,2 mV porque o ultracapacitor ainda fornece corrente média de cerca de 0,15 A.
+
+\textbf{Capacitor do barramento.} Pela Tabela~\ref{tab:estados}, a corrente em $C_{dc}$ é, em qualquer estado,
+\begin{equation}
+i_{C_{dc}}=(1-s_b)\,i_b+(1-s_c)\,i_c+(1-s_{pv})\,i_{pv}-i_R,
+\end{equation}
+uma onda pulsada cujos patamares dependem de quais ramos estão ligados ao barramento. Como $v_{dc}$ é a integral dessa corrente, sua forma de onda é composta por trechos aproximadamente retos, com inclinação $i_{C_{dc}}/C_{dc}$ em cada estado (Figura~\ref{fig:ap_cdc}).
+\end{novobloco}
+
+A Figura~\ref{fig:ondas} apresenta, para três períodos PWM, os comandos das chaves inferiores, as correntes nos indutores e a tensão do barramento simulados em malha aberta, em $t=35$ ms\novo{, ainda na partida (ver também Figuras~\ref{fig:ap_indutores}--\ref{fig:ap_cdc})}.
+
+\subsection{Dimensionamento dos componentes}
+
+No regime permanente, $i_c=0$ (não há corrente no ultracapacitor) e cada bateria entrega 4 kW, o que resulta em $I_b=20$ A e $I_{pv}=16$ A. Para que os três indutores sejam verificados simultaneamente, considera-se também um modo transitório no qual $P_b=3$ kW, $P_{pv}=2$ kW e $P_c=3$ kW, correspondente a $I_b=15$ A, $I_{pv}=8$ A e $I_c=10$ A. Como a ondulação relativa é maior quanto menor a corrente média, aplica-se \eqref{eq:dI} aos menores valores de corrente, exigindo ondulação de no máximo $10\%$\novo{; impondo $\Delta i_k\le0{,}1\,I_k$, obtém-se a expressão geral}
+\begin{equation}
+\color{red}\frac{V_kd_k}{L_kf_s}\le0{,}1\,I_k\;\Rightarrow\;L_k\ge\frac{V_kd_k}{0{,}1\,I_kf_s},
+\end{equation}
+\novo{que, com os valores de cada ramo, fornece}
+\begin{align}
+L_b&\ge\frac{200\cdot0{,}5}{0{,}1\cdot15\cdot20000}=3{,}333\ \text{mH},\\
+L_{pv}&\ge\frac{250\cdot0{,}375}{0{,}1\cdot8\cdot20000}=5{,}859\ \text{mH},\\
+L_c&\ge\frac{300\cdot0{,}25}{0{,}1\cdot10\cdot20000}=3{,}750\ \text{mH}.
+\end{align}
+
+Para adequar a simulação à realidade, foram adotados valores de indutores comerciais, resultando nas ondulações da Tabela~\ref{tab:dim}. \novo{Por exemplo, com $L_b=3{,}4$ mH, $\Delta i_b=200\cdot0{,}5/(3{,}4\times10^{-3}\cdot20000)=1{,}471$ A, isto é, $1{,}471/15=9{,}80\%$; analogamente, $\Delta i_c=0{,}987$ A ($9{,}87\%$ de 10 A) e $\Delta i_{pv}=0{,}781$ A ($9{,}77\%$ de 8 A).}
+
+Para o capacitor do barramento, considera-se ondulação máxima de $20\%$, isto é, $\Delta V_{dc,max}=80$ V, e que a carga descarrega o capacitor durante $d_{max}T_s=0{,}5\,T_s$:
+\begin{equation}
+C_{dc}\ge\frac{I_R\,d_{max}}{f_s\,\Delta V_{dc,max}}=\frac{20\cdot0{,}5}{20000\cdot80}=6{,}25\ \mu\text{F}.
+\end{equation}
+\begin{novobloco}
+Essa expressão vem de \eqref{eq:ramo_dv}, impondo $\Delta V_{dc}\le\Delta V_{dc,max}$. Com o valor adotado, $C_{dc}=1$ mF, a ondulação do caso 4 é a de \eqref{eq:dv_caso4}, $\Delta V_{dc}=0{,}40$ V, isto é, $0{,}10\%$ de 400 V. O valor muito acima do mínimo foi escolhido porque o limite de ondulação não garante bom desempenho em transitórios de potência: é $C_{dc}$ que sustenta o barramento enquanto as malhas de corrente respondem a um degrau de carga.
+\end{novobloco}
+
+Para o ultracapacitor, a capacitância é escolhida por energia e tempo de suporte, e não pela ondulação na frequência de chaveamento. Exigindo que $I_c=10$ A durante 0,5 s provoque $\Delta v_c\le0{,}2\cdot300=60$ V, obtém-se
+\begin{equation}
+C\ge\frac{I_c\,\Delta t}{\Delta v_c}=\frac{10\cdot0{,}5}{60}=83{,}3\ \text{mF},
+\end{equation}
+\begin{novobloco}
+Essa expressão vem do balanço de carga no ultracapacitor, $C\,\Delta v_c=\Delta Q=I_c\,\Delta t$. Com o valor adotado, $C=0{,}1$ F, a mesma descarga provoca $\Delta v_c=10\cdot0{,}5/0{,}1=50$ V ($16{,}7\%$ de 300 V), e a energia liberada entre 300 V e 250 V é
+\begin{equation}
+\Delta E=\tfrac12C\,(300^2-250^2)=1375\text{ J}.
+\end{equation}
+A ondulação de $v_c$ na frequência de chaveamento, dada por \eqref{eq:dvc}, é de apenas cerca de 62 $\mu$V e, portanto, não é o critério que dimensiona $C$.
+\end{novobloco}
+
+Ressalta-se que $d_c$ precisa ser ajustado continuamente à medida que $v_c$ muda, uma vez que a relação estática \eqref{eq:ganho} não pode ser mantida com $d_c$ fixo durante uma descarga prolongada.
+
+\begin{table}[!htb]
+\centering
+\caption{Componentes adotados e ondulações obtidas}
+\label{tab:dim}
+\small
+\begin{tabular}{lccc}
+\toprule
+Componente & Valor mínimo & Adotado & Ondulação \\
+\midrule
+$L_b$ & 3,333 mH & 3,4 mH & 9,80\% \\
+$L_c$ & 3,750 mH & 3,8 mH & 9,87\% \\
+$L_{pv}$ & 5,859 mH & 6,0 mH & 9,77\% \\
+$C_{dc}$ & 6,25 $\mu$F & 1 mF & 0,10\% \\
+$C$ & 83,3 mF & 0,1 F & 16,7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Modelo de espaço de estados}
+
+\begin{novobloco}
+\textbf{Obtenção das equações.} O circuito possui cinco elementos armazenadores de energia (três indutores e dois capacitores) e, portanto, cinco variáveis de estado. Percorrendo a malha de cada ramo, da fonte ao ponto médio do braço (lei das tensões), e usando $v_{m,k}=\alpha_kv_{dc}$:
+\begin{equation}
+\begin{aligned}
+V_b&=L_b\,\dot i_b+\alpha_bv_{dc},\\
+v_c&=L_c\,\dot i_c+\alpha_cv_{dc},\\
+V_{pv}&=L_{pv}\,\dot i_{pv}+\alpha_{pv}v_{dc}.
+\end{aligned}
+\end{equation}
+No nó do barramento (lei das correntes), cada ramo injeta $\alpha_ki_k$, a carga drena $i_R=v_{dc}/R$ e o restante circula por $C_{dc}$:
+\begin{equation}
+C_{dc}\,\dot v_{dc}=\alpha_bi_b+\alpha_ci_c+\alpha_{pv}i_{pv}-\frac{v_{dc}}{R}.
+\end{equation}
+Por fim, no ramo do ultracapacitor, $C$ está em série com $L_c$ e a corrente $i_c$ sai do seu terminal positivo, de modo que $C\,\dot v_c=-i_c$. Isolando as derivadas, obtém-se \eqref{eq:chav}.
+\end{novobloco}
+
+Escolhendo o vetor de estados $\mathbf{x}=[i_b\ i_c\ i_{pv}\ v_{dc}\ v_c]^\top$, o modelo exato em cada intervalo de condução é
+\begin{align}
+L_b\dot i_b&=V_b-\alpha_b v_{dc},\nonumber\\
+L_c\dot i_c&=v_c-\alpha_c v_{dc},\nonumber\\
+L_{pv}\dot i_{pv}&=V_{pv}-\alpha_{pv} v_{dc},\label{eq:chav}\\
+C_{dc}\dot v_{dc}&=\alpha_b i_b+\alpha_c i_c+\alpha_{pv} i_{pv}-\frac{v_{dc}}{R},\nonumber\\
+C\dot v_c&=-i_c,\nonumber
+\end{align}
+
+Ele, também, pode ser escrito como $\dot{\mathbf{x}}=\mathbf{A}(\alpha)\mathbf{x}+\mathbf{b}$, com as matrizes apresentadas em \eqref{eq:Amat}. Para cada uma das oito configurações da Tabela~\ref{tab:estados}, basta atribuir valores binários a $s_b$, $s_c$ e $s_{pv}$, enquanto o modelo médio em MCC\novo{~\cite{erickson}} corresponde à mesma expressão com $\alpha_k=1-d_k$.
+
+
+\begingroup
+\footnotesize
+\predisplaypenalty=0
+\setlength{\arraycolsep}{2.5pt}
+\begin{equation}
+\mathbf{A}=\begin{bmatrix}
+0&0&0&-\dfrac{\alpha_b}{L_b}&0\\[7pt]
+0&0&0&-\dfrac{\alpha_c}{L_c}&\dfrac1{L_c}\\[7pt]
+0&0&0&-\dfrac{\alpha_{pv}}{L_{pv}}&0\\[7pt]
+\dfrac{\alpha_b}{C_{dc}}&\dfrac{\alpha_c}{C_{dc}}&\dfrac{\alpha_{pv}}{C_{dc}}&-\dfrac1{RC_{dc}}&0\\[7pt]
+0&-\dfrac1C&0&0&0
+\end{bmatrix},\qquad
+\mathbf{b}=\begin{bmatrix}\dfrac{V_b}{L_b}\\[7pt]0\\[7pt]\dfrac{V_{pv}}{L_{pv}}\\[7pt]0\\[7pt]0\end{bmatrix}
+\label{eq:Amat}
+\end{equation}
+\endgroup
+
+\begin{novobloco}
+\textbf{Modelo médio.} Tomando a média de \eqref{eq:chav} em um período de chaveamento e admitindo que as ondulações de $i_k$ e $v_{dc}$ são pequenas em relação aos valores médios, tem-se $\langle\alpha_k\rangle=1-d_k$, $\langle\alpha_kv_{dc}\rangle\approx(1-d_k)\langle v_{dc}\rangle$ e $\langle\alpha_ki_k\rangle\approx(1-d_k)\langle i_k\rangle$. O modelo médio é, portanto, \eqref{eq:chav} com $\alpha_k$ substituído por $1-d_k$ e os estados entendidos como valores médios. Ele ainda é não linear, pois contém os produtos $d_kv_{dc}$ e $d_ki_k$.
+
+\textbf{Ponto de operação.} Impondo $\dot{\mathbf x}=\mathbf 0$ no modelo médio:
+\begin{equation}
+\begin{gathered}
+V_b=(1-D_b)V_{dc},\quad V_c=(1-D_c)V_{dc},\\
+V_{pv}=(1-D_{pv})V_{dc},\quad I_c=0,\quad \sum_k(1-D_k)I_k=\frac{V_{dc}}{R}.
+\end{gathered}
+\end{equation}
+Com $D=(0{,}5;\,0{,}25;\,0{,}375)$, $0{,}5\cdot20+0{,}625\cdot16=20$ A $=400/20$, o que confirma o ponto $(20;\,0;\,16)$ A. A última relação fixa apenas a soma ponderada das correntes das baterias, de modo que, com razões cíclicas fixas, a partilha entre $I_b$ e $I_{pv}$ não é única (autovalor nulo, Seção~\ref{sec:impedancia}).
+
+\textbf{Linearização.} Cada grandeza é escrita como valor de regime mais uma pequena perturbação, $i_k=I_k+\hat i_k$, $v_{dc}=V_{dc}+\hat v_{dc}$, $v_c=V_c+\hat v_c$ e $d_k=D_k+\hat d_k$. Para o ramo $b$:
+\begin{equation}
+\begin{aligned}
+L_b\frac{d(I_b+\hat i_b)}{dt}&=V_b-(1-D_b-\hat d_b)(V_{dc}+\hat v_{dc})\\
+&=\underbrace{V_b-(1-D_b)V_{dc}}_{=0}-(1-D_b)\hat v_{dc}\\
+&\quad+V_{dc}\hat d_b+\underbrace{\hat d_b\hat v_{dc}}_{\approx0},
+\end{aligned}
+\end{equation}
+em que o primeiro termo se anula no ponto de operação e o produto de perturbações é desprezado. Resulta $L_b\dot{\hat i}_b=-\alpha_b\hat v_{dc}+V_{dc}\hat d_b$, com $\alpha_b=1-D_b$; os ramos $c$ e $pv$ são análogos (no ramo $c$ soma-se $\hat v_c$). Para o barramento, $(1-D_k-\hat d_k)(I_k+\hat i_k)\approx(1-D_k)I_k+\alpha_k\hat i_k-I_k\hat d_k$, o que leva a
+\begin{equation}
+C_{dc}\dot{\hat v}_{dc}=\sum_k\alpha_k\hat i_k-\sum_kI_k\hat d_k-\frac{\hat v_{dc}}{R}-\hat i_\ell.
+\end{equation}
+Reunindo essas equações, linearizadas em torno de $(I_b,I_c,I_{pv})=(20;\,0;\,16)$ A, $V_{dc}=400$ V e $V_c=300$ V, obtém-se o modelo de pequenos sinais
+\begin{equation}
+\dot{\hat{\mathbf x}}=\mathbf A(d_0)\,\hat{\mathbf x}+\mathbf B_d\,\hat{\mathbf d}+\mathbf B_\ell\,\hat i_\ell,
+\label{eq:lin}
+\end{equation}
+em que $\hat i_\ell$ é uma corrente incremental adicional extraída do barramento (usada na Seção~\ref{sec:impedancia}) e os coeficientes de $\hat d_k$ formam as colunas de $\mathbf B_d$ em \eqref{eq:Bmat}.
+\end{novobloco}
+\begingroup
+\footnotesize
+\predisplaypenalty=0
+\setlength{\arraycolsep}{2.5pt}
+\begin{equation}
+\mathbf{B}_d=\begin{bmatrix}
+\dfrac{V_{dc}}{L_b}&0&0\\[7pt]
+0&\dfrac{V_{dc}}{L_c}&0\\[7pt]
+0&0&\dfrac{V_{dc}}{L_{pv}}\\[7pt]
+-\dfrac{I_b}{C_{dc}}&-\dfrac{I_c}{C_{dc}}&-\dfrac{I_{pv}}{C_{dc}}\\[7pt]
+0&0&0
+\end{bmatrix},\qquad
+\mathbf{B}_\ell=\begin{bmatrix}0\\0\\0\\-\dfrac1{C_{dc}}\\0\end{bmatrix}
+\label{eq:Bmat}
+\end{equation}
+\endgroup
+
+\novo{Cabe destacar que, como $C\dot v_c=-i_c$, um equilíbrio estrito exige $i_c=0$, de modo que uma corrente não nula no ultracapacitor representa necessariamente um processo transitório de descarga ou recarga.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig02_formas_onda.pdf}
+\caption{Comandos das chaves inferiores, correntes nos indutores e tensão do barramento em três períodos PWM.}
+\label{fig:ondas}
+\end{figure}
+
+\subsection{Projeto do controle em dupla malha (PI + \textit{droop})}
+\label{sec:desenvolvimento_droop}
+A estratégia de controle adotada para o circuito é a apresentada a seguir: nela, há uma malha interna PI na corrente de cada indutor e uma malha externa de \textit{droop} na tensão do capacitor de saída, conforme a Figura~\ref{fig:blocos}.
+
+\begin{figure}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize, >=Stealth, line width=0.4pt,
+  blk/.style={draw, minimum height=0.55cm, align=center, inner sep=2pt},
+  sum/.style={draw, circle, inner sep=0pt, minimum size=0.28cm}]
+  % malha externa (droop)
+  \node[blk, minimum width=1.4cm, minimum height=0.95cm] (droop) at (0,0)
+    {\textit{Droop}\\[1pt]$\dfrac{V_{0,k}-v_{dc}}{r_k}$};
+  % malhas internas
+  \foreach \k/\y/\lab in {b/1.15/b, c/0/c, pv/-1.15/pv}{
+    \node[sum] (s\k) at (2.1,\y) {};
+    \node[blk] (pi\k) at (3.3,\y) {PI $+$\\[-1pt]$d_{\lab}^{ff}$};
+    \node[blk] (pwm\k) at (4.75,\y) {PWM};
+    \draw[->] (droop.east) ++(0,0) |- node[pos=0.78, above] {$i_{\lab}^{\star}$} (s\k.west);
+    \draw[->] (s\k.east) -- node[above] {$e_{\lab}$} (pi\k.west);
+    \draw[->] (pi\k.east) -- node[above] {$d_{\lab}$} (pwm\k.west);
+    \draw[->] ($(s\k.south)+(0,-0.42)$) node[right, inner sep=1pt] {$i_{\lab}$} -- (s\k.south);
+    \node[font=\tiny] at ($(s\k.south)+(-0.12,-0.12)$) {$-$};
+  }
+  % circuito
+  \node[blk, minimum width=1.7cm, minimum height=2.9cm] (circ) at (6.9,0)
+    {Circuito\\(conversores,\\$C_{dc}$, $C$, $R$)};
+  \foreach \k in {b,c,pv}{\draw[->] (pwm\k.east) -- (pwm\k.east -| circ.west);}
+  \draw[->] (circ.east) -- node[above] {$v_{dc}$} ++(0.75,0) coordinate (out);
+  % realimentação de v_dc
+  \draw[->] ($(circ.east)+(0.35,0)$) |- (0,-2.05) node[pos=0.75, below] {$v_{dc}$} -- (droop.south);
+  % contorno das malhas internas
+  \draw[dashed] (1.55,-1.85) rectangle (5.35,1.85);
+  \node[anchor=south] at (3.45,1.85) {Malhas internas (PI de corrente)};
+\end{tikzpicture}}
+\caption{Arquitetura do controle em dupla malha: \textit{droop} de tensão gerando as referências e PI com \textit{feedforward} na corrente de cada indutor.}
+\label{fig:blocos}
+\end{figure}
+
+Na malha interna, utiliza-se o \textit{feedforward} da tensão de entrada somado a um PI\novo{, com as razões cíclicas limitadas em $[0{,}02;\,0{,}98]$}:
+\begin{align}
+d_k^{ff}&=1-\frac{V_k}{v_{dc}},\nonumber\\
+d_k&=\mathrm{sat}\!\left[d_k^{ff}+K_{pi,k}\,e_k+K_{ii,k}\,\xi_k\right],\label{eq:pi}\\
+e_k&=i_k^{\star}-i_k,\qquad\dot\xi_k=e_k.\nonumber
+\end{align}
+Da primeira linha de \eqref{eq:lin}, $L_ks\,\hat i_k=V_{dc}\,\hat d_k-\alpha_k\hat v_{dc}$ (no ramo $c$, somado a $\hat v_c$). O \textit{feedforward} fornece diretamente a razão cíclica de regime e cancela esse acoplamento com $v_{dc}$ e $v_c$, de modo que o PI atua apenas sobre o erro de corrente, com integradores partindo de zero. Com o \textit{feedforward} ideal, a planta vista pelo PI reduz-se a $\hat i_k/\hat d_k=V_{dc}/(L_ks)$, e a malha fechada resulta na equação \eqref{eq:malha_interna}.
+
+\novo{Com $G_k(s)=V_{dc}/(L_ks)$ e $C_k(s)=K_{pi,k}+K_{ii,k}/s$, a função de malha fechada é $C_kG_k/(1+C_kG_k)$; multiplicando numerador e denominador por $L_ks^2/V_{dc}$ e dividindo por $L_k/V_{dc}$, obtém-se}
+\begin{equation}
+\frac{\hat i_k}{\hat i_k^{\star}}=\frac{\frac{V_{dc}}{L_k}\left(K_{pi,k}s+K_{ii,k}\right)}{s^2+\frac{V_{dc}K_{pi,k}}{L_k}s+\frac{V_{dc}K_{ii,k}}{L_k}}.
+\label{eq:malha_interna}
+\end{equation}
+
+Igualando o denominador a $s^2+2\zeta\omega_{ni}s+\omega_{ni}^2$, com $\omega_{ni}=2\pi\cdot1000$ rad/s e $\zeta=0{,}707$, os ganhos são os apresentados na equação \eqref{eq:ganhos}.
+\begin{equation}
+K_{pi,k}=\frac{2\zeta\omega_{ni}L_k}{V_{dc}},\qquad
+K_{ii,k}=\frac{\omega_{ni}^2L_k}{V_{dc}},
+\label{eq:ganhos}
+\end{equation}
+
+Os valores de ganho usando os parâmetros de projeto são os apresentados na Tabela~\ref{tab:ganhos}. \novo{Por exemplo, para o ramo $b$: $K_{pi,b}=2\cdot0{,}707\cdot2\pi\cdot1000\cdot3{,}4\times10^{-3}/400=0{,}07552$ A$^{-1}$ e $K_{ii,b}=(2\pi\cdot1000)^2\cdot3{,}4\times10^{-3}/400=335{,}57$ (A$\cdot$s)$^{-1}$. Como os ganhos são proporcionais a $L_k$, as três malhas têm o mesmo polinômio característico, $s^2+8884{,}4\,s+39{,}48\times10^6$.}
+
+\begin{table}[!htb]
+\centering
+\caption{Ganhos da malha interna de corrente}
+\label{tab:ganhos}
+\small
+\begin{tabular}{lcc}
+\toprule
+Ramo & $K_{pi}$ [A$^{-1}$] & $K_{ii}$ [(A$\cdot$s)$^{-1}$] \\
+\midrule
+Bateria 1 ($b$) & 0,07552 & 335,567 \\
+Ultracapacitor ($c$) & 0,08440 & 375,045 \\
+Bateria 2 ($pv$) & 0,13327 & 592,176 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na malha externa, cada conversor se comporta como uma fonte de tensão $V_{0,k}$ com resistência virtual $r_k$\novo{~\cite{guerrero}}: a referência de corrente do seu indutor cresce à medida que a tensão do capacitor de saída cai, sendo esse comportamento representado pela equação \eqref{eq:droop}.
+\begin{equation}
+i_k^{\star}=\frac{V_{0,k}-v_{dc}}{r_k},\qquad k\in\{b,c,pv\}.
+\label{eq:droop}
+\end{equation}
+
+Os parâmetros foram escolhidos a partir do ponto nominal ($v_{dc}=400$ V, $R=20\ \Omega$): as baterias, com $V_{0,b}=V_{0,pv}=420$ V, $r_b=1\ \Omega$ e $r_{pv}=1{,}25\ \Omega$, entregam 20 A e 16 A (4 kW cada), e o ultracapacitor, com $V_{0,c}=400$ V e $r_c=1\ \Omega$, tem corrente nula na carga nominal, descarregando quando $v_{dc}<400$ V e recarregando quando $v_{dc}>400$ V. Desprezando as perdas, o balanço de potência em regime, $\sum_kV_kI_k=V_{dc}^2/R$ (com $V_c=v_c$), resulta em
+\begin{equation}
+\sum_k g_k\left(V_{0,k}-V_{dc}\right)=\frac{V_{dc}^2}{R},\qquad g_k=\frac{V_k}{r_k},
+\label{eq:balanco_droop}
+\end{equation}
+
+Dessa equação, tem-se que $V_{dc}=400$ V para $R=20\ \Omega$ e $V_f=397{,}33$ V para $R=16\ \Omega$, com $(I_b,I_c,I_{pv})=(22{,}67;\,2{,}67;\,18{,}13)$ A. 
+
+\begin{novobloco}
+\textbf{Solução de \eqref{eq:balanco_droop}.} Com $g_b=200$, $g_{pv}=250/1{,}25=200$ e $g_c=300$ (em A, para $V_k$ em V e $r_k$ em $\Omega$, por volt), tem-se $\sum_kg_k=700$ e $\sum_kg_kV_{0,k}=200\cdot420+200\cdot420+300\cdot400=288000$. A equação \eqref{eq:balanco_droop} é a quadrática $V_{dc}^2/R+700\,V_{dc}-288000=0$, cuja raiz positiva é
+\begin{equation}
+\begin{aligned}
+V_{dc}&=\frac{R}{2}\Big(-700+\sqrt{700^2+4\cdot288000/R}\Big)\\
+&=\begin{cases}10\,(-700+740{,}0)=400{,}0\text{ V}, & R=20\ \Omega,\\
+8\,(-700+749{,}67)=397{,}33\text{ V}, & R=16\ \Omega.\end{cases}
+\end{aligned}
+\end{equation}
+As correntes seguem de \eqref{eq:droop}: $I_b=(420-397{,}33)/1=22{,}67$ A, $I_{pv}=22{,}67/1{,}25=18{,}13$ A e $I_c=(400-397{,}33)/1=2{,}67$ A.
+\end{novobloco}
+
+Considerando as malhas internas ideais ($i_k=i_k^{\star}$) e $\alpha_ki_k\approx V_ki_k/v_{dc}$, a linearização da equação de $v_{dc}$ em \eqref{eq:chav} é a apresentada em \eqref{eq:polo_droop}\novo{: com $\hat i_k=-\hat v_{dc}/r_k$, a perturbação da corrente injetada é $\sum_kV_k\hat i_k/V_{dc}-\big(\sum_kV_kI_k\big)\hat v_{dc}/V_{dc}^2=-\big(\sum_kg_k/V_{dc}+P/V_{dc}^2\big)\hat v_{dc}$, com $P=\sum_kV_kI_k=8$ kW, e então}
+\begin{equation}
+C_{dc}s\,\hat v_{dc}=-\Big(\frac{\sum_kg_k}{V_{dc}}+\frac{P}{V_{dc}^2}+\frac1R\Big)\hat v_{dc}-\hat i_\ell,
+\label{eq:polo_droop}
+\end{equation}
+
+A partir da equação, pode-se calcular que há um polo em $-1{,}85/C_{dc}\approx-1850$ rad/s (cerca de 290 Hz), 3,4 vezes mais lento que a malha interna, e uma resistência equivalente de saída de $1/1{,}85\approx0{,}54\ \Omega$. \novo{Numericamente, $\sum_kg_k/V_{dc}=700/400=1{,}75$ S, $P/V_{dc}^2=8000/400^2=0{,}05$ S e $1/R=0{,}05$ S, cuja soma é 1,85 S; o polo é $-1{,}85/10^{-3}=-1850$ rad/s, e $\omega_{ni}/1850=6283/1850\approx3{,}4$.}

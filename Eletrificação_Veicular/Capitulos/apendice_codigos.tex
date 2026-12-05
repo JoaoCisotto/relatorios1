@@ -1,0 +1,27 @@
+% Apendice B: codigos essenciais (arquivos em codigos/)
+\clearpage
+\onecolumn
+\lstset{basicstyle=\ttfamily\footnotesize,numbers=left,numberstyle=\tiny\color{gray},frame=single,breaklines=true,columns=fullflexible,keepspaces=true,xleftmargin=1.5em}
+\section*{\novo{Apêndice B: Códigos de simulação}}
+
+\novo{Os códigos a seguir são os essenciais para reproduzir os resultados do modelo Simulink. No modelo, cada corrente é regulada por um bloco \emph{PID Controller} discreto ($T=1$ $\mu$s), com os ganhos da Tabela~\ref{tab:ganhos}, saída limitada em $\pm1$ e \emph{anti-windup} por \emph{clamping}. A essa saída soma-se $d_k^{ff}$, e o resultado, limitado em $[0{,}02;\,0{,}98]$, comanda o PWM de 20 kHz (portadora dente-de-serra).}
+
+\subsection*{\novo{B.1 Parâmetros}}
+\novo{Define os parâmetros do circuito, os ganhos dos PI e do \emph{droop}. É executado automaticamente ao carregar e ao iniciar o modelo.}
+\lstinputlisting{codigos/init_P2026_droop.m}
+
+\subsection*{\novo{B.2 Malha externa: \emph{droop}}}
+\novo{Calcula as referências de corrente por \eqref{eq:droop}. As saídas \texttt{Jstar} e \texttt{vdc\_ref} servem apenas para monitoração (Figura~\ref{fig:scope2}).}
+\lstinputlisting{codigos/droop.m}
+
+\subsection*{\novo{B.3 \emph{Feedforward}}}
+\novo{Calcula $d_k^{ff}=1-V_k/v_{dc}$ para os ramos $b$, $c$ e $pv$, com tensões limitadas a no mínimo 1 V para evitar divisão por zero.}
+\lstinputlisting{codigos/feedforward.m}
+
+\subsection*{\novo{B.4 Equações de estado (etapas 2 e 3)}}
+\novo{Calcula as derivadas de \eqref{eq:chav}, depois integradas no tempo. A entrada \texttt{u} é o comando $s_k$ na etapa 2 e a razão cíclica média $\bar d_k$ na etapa 3.}
+\lstinputlisting{codigos/equacoes.m}
+
+\subsection*{\novo{B.5 Impedância e autovalores}}
+\novo{Monta as matrizes de malha aberta (5 estados) e fechada (8 estados) e calcula os autovalores, com $f_n$ e $\zeta$ (Tabela~\ref{tab:modos}). Em seguida, avalia a impedância vista pela carga (Tabela~\ref{tab:Z}), confere o valor estático com a expressão analítica \eqref{eq:Zcl_num} e traça a resposta em frequência e o mapa de autovalores.}
+\lstinputlisting{codigos/impedancia_P2026.m}

@@ -33,6 +33,10 @@
 \renewcommand{\tablename}{Tabela}
 \def\figureautorefname{Figura}
 
+% Marcadores de revisão (sem destaque de cor)
+\newcommand{\novo}[1]{#1}
+\newenvironment{novobloco}{}{}
+
 % Quebra automática de equações longas em coluna dupla
 \allowdisplaybreaks[4]
 
@@ -92,8 +96,9 @@ Eletrificação veicular, Unidade de energia, Controle \textit{droop}
 \input{Capitulos/implementacao_simulink}
 \input{Capitulos/resultados_implementacao}
 \input{Capitulos/conclusoes}
+\printbibliography
 \input{Capitulos/anexos}
+\input{Capitulos/apendice_codigos}
 
-% \printbibliography   % descomente se houver referências citadas
 
 \end{document}

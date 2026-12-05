@@ -16,5 +16,161 @@
   {}
 \endgroup
 
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{mohan}{book}{}{}
+      \name{author}{3}{}{%
+        {{hash=919be5788de05fe9596d400903071286}{%
+           family={Mohan},
+           familyi={M\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=d0314eb78afef3864f50edab624d120e}{%
+           family={Undeland},
+           familyi={U\bibinitperiod},
+           given={T.\bibnamedelimi M.},
+           giveni={T\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=379d8292518a6482968bcb4d75953dcc}{%
+           family={Robbins},
+           familyi={R\bibinitperiod},
+           given={W.\bibnamedelimi P.},
+           giveni={W\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Hoboken}%
+      }
+      \list{publisher}{1}{%
+        {John Wiley \& Sons}%
+      }
+      \strng{namehash}{fe50d69e823cd15e237064dd66698997}
+      \strng{fullhash}{b1f6064f1b6ba6c7d2b5837b4568d916}
+      \strng{fullhashraw}{b1f6064f1b6ba6c7d2b5837b4568d916}
+      \strng{bibnamehash}{b1f6064f1b6ba6c7d2b5837b4568d916}
+      \strng{authorbibnamehash}{b1f6064f1b6ba6c7d2b5837b4568d916}
+      \strng{authornamehash}{fe50d69e823cd15e237064dd66698997}
+      \strng{authorfullhash}{b1f6064f1b6ba6c7d2b5837b4568d916}
+      \strng{authorfullhashraw}{b1f6064f1b6ba6c7d2b5837b4568d916}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{3}
+      \field{title}{Power Electronics: Converters, Applications, and Design}
+      \field{year}{2003}
+    \endentry
+    \entry{machado}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=3584f24d6c8e80d535835e1b92d12592}{%
+           family={Machado},
+           familyi={M\bibinitperiod},
+           given={R.\bibnamedelimi Q.},
+           giveni={R\bibinitperiod\bibinitdelim Q\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {São Carlos}%
+      }
+      \list{publisher}{1}{%
+        {EESC-USP}%
+      }
+      \strng{namehash}{3584f24d6c8e80d535835e1b92d12592}
+      \strng{fullhash}{3584f24d6c8e80d535835e1b92d12592}
+      \strng{fullhashraw}{3584f24d6c8e80d535835e1b92d12592}
+      \strng{bibnamehash}{3584f24d6c8e80d535835e1b92d12592}
+      \strng{authorbibnamehash}{3584f24d6c8e80d535835e1b92d12592}
+      \strng{authornamehash}{3584f24d6c8e80d535835e1b92d12592}
+      \strng{authorfullhash}{3584f24d6c8e80d535835e1b92d12592}
+      \strng{authorfullhashraw}{3584f24d6c8e80d535835e1b92d12592}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Notas de aula, {SEL0466} -- Fundamentos de Eletrônica de Potência para Eletrificação Veicular}
+      \field{year}{2026}
+    \endentry
+    \entry{erickson}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=bc38dca7844ea2732669df595c5e9a70}{%
+           family={Erickson},
+           familyi={E\bibinitperiod},
+           given={R.\bibnamedelimi W.},
+           giveni={R\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=df1d53608b766f89fe67db0f1258541f}{%
+           family={Maksimovic},
+           familyi={M\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{ade6c9a1adc6ecaa370fdcae491ba40c}
+      \strng{fullhash}{ade6c9a1adc6ecaa370fdcae491ba40c}
+      \strng{fullhashraw}{ade6c9a1adc6ecaa370fdcae491ba40c}
+      \strng{bibnamehash}{ade6c9a1adc6ecaa370fdcae491ba40c}
+      \strng{authorbibnamehash}{ade6c9a1adc6ecaa370fdcae491ba40c}
+      \strng{authornamehash}{ade6c9a1adc6ecaa370fdcae491ba40c}
+      \strng{authorfullhash}{ade6c9a1adc6ecaa370fdcae491ba40c}
+      \strng{authorfullhashraw}{ade6c9a1adc6ecaa370fdcae491ba40c}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{series}{Power Electronics}
+      \field{title}{Fundamentals of Power Electronics}
+      \field{year}{2001}
+    \endentry
+    \entry{guerrero}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=abed63dcb8c86d56c6a35ee31ac8b8fd}{%
+           family={Guerrero},
+           familyi={G\bibinitperiod},
+           given={J.\bibnamedelimi M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=9fceeb9c9f7ce8f10dbf55d0af1044c8}{%
+           family={Vasquez},
+           familyi={V\bibinitperiod},
+           given={J.\bibnamedelimi C.},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=5dddb4650d6e907c5c563849c0b74d13}{%
+           family={Matas},
+           familyi={M\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=4a9e7d0aad72bda8452f0467074cedc1}{%
+           family={Vicuña},
+           familyi={V\bibinitperiod},
+           given={L.\bibnamedelimi G.},
+           giveni={L\bibinitperiod\bibinitdelim G\bibinitperiod},
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+        {{hash=1ab41748f9dde77833e084fb57cd7885}{%
+           family={Castilla},
+           familyi={C\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{55b9391aa711316da788f102e932616c}
+      \strng{fullhash}{e1e5e37ed658b32b5c3cf0e305a06ba1}
+      \strng{fullhashraw}{e1e5e37ed658b32b5c3cf0e305a06ba1}
+      \strng{bibnamehash}{e1e5e37ed658b32b5c3cf0e305a06ba1}
+      \strng{authorbibnamehash}{e1e5e37ed658b32b5c3cf0e305a06ba1}
+      \strng{authornamehash}{55b9391aa711316da788f102e932616c}
+      \strng{authorfullhash}{e1e5e37ed658b32b5c3cf0e305a06ba1}
+      \strng{authorfullhashraw}{e1e5e37ed658b32b5c3cf0e305a06ba1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Industrial Electronics}
+      \field{number}{1}
+      \field{title}{Hierarchical Control of Droop-Controlled {AC} and {DC} Microgrids---A General Approach Toward Standardization}
+      \field{volume}{58}
+      \field{year}{2011}
+      \field{pages}{158\bibrangedash 172}
+      \range{pages}{15}
+    \endentry
+  \enddatalist
+\endrefsection
 \endinput
 
