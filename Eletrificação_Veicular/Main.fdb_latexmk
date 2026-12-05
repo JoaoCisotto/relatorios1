@@ -1,16 +1,16 @@
 # Fdb version 4
-["biber Main"] 1796416179.96708 "Main.bcf" "Main.bbl" "Main" 1796416186.09498 0
-  "Main.bcf" 1796416184 107399 e8d53bd6e26a58d1c861799d42377c66 "xelatex"
+["biber Main"] 1796416179.96708 "Main.bcf" "Main.bbl" "Main" 1796496166.74567 0
+  "Main.bcf" 1796496165 107399 e8d53bd6e26a58d1c861799d42377c66 "xelatex"
   (generated)
   "Main.bbl"
   "Main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1796416185.07738 "Main.xdv" "Main.pdf" "Main" 1796416186.10696 0
-  "Main.xdv" 1796416184 89340 908038759c5859f8be9f49bb880335f1 "xelatex"
+["xdvipdfmx"] 1796496165.66076 "Main.xdv" "Main.pdf" "Main" 1796496166.76499 0
+  "Main.xdv" 1796496165 84316 190dffa3d5faeef85ab156a4bff4988d "xelatex"
   (generated)
   "Main.pdf"
   (rewritten before read)
-["xelatex"] 1796416182.71958 "c:/Users/vitor/OneDrive/USP/8_Semestre/relatorios/relatorios1/Eletrificação_Veicular/Main.tex" "Main.xdv" "Main" 1796416186.0952 0
+["xelatex"] 1796496162.52605 "c:/Users/vitor/OneDrive/USP/8_Semestre/relatorios/relatorios1/Eletrificação_Veicular/Main.tex" "Main.xdv" "Main" 1796496166.74627 0
   "C:/Users/vitor/AppData/Local/MiKTeX/miktex/data/le/xetex/xelatex.fmt" 1771006504 27177090 166a7325982ccbd5242c62deadf8cc2e ""
   "C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/tfm/adobe/helvetic/phvr8t.tfm" 1136783054 7040 b2bd27e2bfe6f6948cbc3239cae7444f ""
   "C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/tfm/adobe/times/ptmr8t.tfm" 1136783054 6672 e3ab9e37e925f3045c9005e6d1473d56 ""
@@ -219,19 +219,19 @@
   "C:/Users/vitor/AppData/Local/Programs/MiKTeX/tex/latex/psnfss/t1ptm.fd" 1585253778 817 61d7da1e9f9e74989b196d147e623736 ""
   "C:/Users/vitor/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/vitor/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "Capitulos/anexos.tex" 1796410778 2254 f04ec2ccccf8ead3af36534263fcd253 ""
-  "Capitulos/circuitos_analisados.tex" 1796410778 6245 d4f85303b47c739988fb9d85becb383c ""
-  "Capitulos/conclusoes.tex" 1796410327 1319 1bdee6998e258e4fc50ca39ac8361cfe ""
-  "Capitulos/definicao_problema.tex" 1796411464 15506 5783505619ae23d4130343e489c43465 ""
-  "Capitulos/implementacao_simulink.tex" 1796411464 1432 f60266c09a80df665aaf0f1f82b5a839 ""
-  "Capitulos/introducao.tex" 1796410778 2362 713bb9629bedbb37cf291acf9269573b ""
+  "Capitulos/anexos.tex" 1796496161 2002 7035fd6c1d665b9b3a0d1a71734e163c ""
+  "Capitulos/circuitos_analisados.tex" 1796493050 6254 f396751d72797aadfca8090b5fc68613 ""
+  "Capitulos/conclusoes.tex" 1796496036 1021 a4ee02c4635251d740dd2184c4e93546 ""
+  "Capitulos/definicao_problema.tex" 1796496076 14141 ad513fc48c35cbe6745516a50ca0b566 ""
+  "Capitulos/implementacao_simulink.tex" 1796495331 1163 b0c7896bb401ffa9320a97a01c616c0c ""
+  "Capitulos/introducao.tex" 1796492399 2387 3bd095d6efcba9def1d06d485c4912d4 ""
   "Capitulos/macros.tex" 1795434378 652 026603187696d919345f099830589847 ""
-  "Capitulos/resultados_implementacao.tex" 1796411530 12394 203cb8be2aac95e1229d7a5e42b35436 ""
-  "Main.aux" 1796416184 9772 e658f592efb860f1390fe797314c5998 "xelatex"
+  "Capitulos/resultados_implementacao.tex" 1796495960 11580 b2228fa1460e4d5be926be2ae4f9043f ""
+  "Main.aux" 1796496165 9498 9fe86c040878f037989f8d9bf999433c "xelatex"
   "Main.bbl" 1796416182 486 76d65a242ec496c9b4361af646ff12cb "biber Main"
-  "Main.run.xml" 1796416184 2439 94962327f523d1a9a7610f8845bd8f15 "xelatex"
-  "Main.tex" 1796416175 3364 2a51101f6bf51855b08f4e14680dbfdd ""
-  "c:/Users/vitor/OneDrive/USP/8_Semestre/relatorios/relatorios1/Eletrificação_Veicular/Main.tex" 1796416175 3364 2a51101f6bf51855b08f4e14680dbfdd ""
+  "Main.run.xml" 1796496165 2439 94962327f523d1a9a7610f8845bd8f15 "xelatex"
+  "Main.tex" 1796492126 3372 915921d4c6b77c3e8713e092c19b8a2a ""
+  "c:/Users/vitor/OneDrive/USP/8_Semestre/relatorios/relatorios1/Eletrificação_Veicular/Main.tex" 1796492126 3372 915921d4c6b77c3e8713e092c19b8a2a ""
   "images/fig01_diagrama.png" 1796409721 94255 892d063a44f615dbd045aed63da7f7a2 ""
   "images/fig02_formas_onda.pdf" 1796416002 165634 32e4bef6e23c9356c6757b9b193ccfe2 ""
   "images/fig04_circuito_simulink.png" 1796409721 51067 9d4b09ca49e7a19b01c5a6885c14b0ea ""

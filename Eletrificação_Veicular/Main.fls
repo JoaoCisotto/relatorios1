@@ -341,12 +341,6 @@ INPUT .\Main.bbl
 INPUT .\Main.bbl
 INPUT .\Main.bbl
 INPUT Main.bbl
-INPUT .\Capitulos\introducao.tex
-INPUT .\Capitulos\introducao.tex
-INPUT .\Capitulos\introducao.tex
-INPUT .\Capitulos\introducao.tex
-INPUT Capitulos\introducao.tex
-INPUT C:\Users\vitor\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmcsc10.tfm
 INPUT C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex\latex\lm\ot1lmr.fd
 INPUT C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex\latex\lm\ot1lmr.fd
 INPUT C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex\latex\lm\ot1lmr.fd
@@ -387,6 +381,12 @@ INPUT C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-msb.cf
 INPUT C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex\latex\microtype\mt-msb.cfg
 INPUT C:\Users\vitor\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm7.tfm
 INPUT C:\Users\vitor\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm5.tfm
+INPUT .\Capitulos\introducao.tex
+INPUT .\Capitulos\introducao.tex
+INPUT .\Capitulos\introducao.tex
+INPUT .\Capitulos\introducao.tex
+INPUT Capitulos\introducao.tex
+INPUT C:\Users\vitor\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmcsc10.tfm
 INPUT .\images\fig01_diagrama.png
 INPUT .\images\fig01_diagrama.png
 INPUT C:\Users\vitor\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\rm-lmr8.tfm

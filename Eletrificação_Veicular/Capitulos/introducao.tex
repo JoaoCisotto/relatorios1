@@ -1,7 +1,9 @@
 \section{Introdução e escopo}
 
 \subsection{Contextualização e objetivo}
-O sistema que foi projetado consiste em uma unidade de energia composta por dois conjuntos de baterias e um ultracapacitor, conectados a um barramento CC por conversores que operam em modo de condução contínua e uma carga $R$, como indicado na Figura~\ref{fig:diagrama}.
+O sistema que foi projetado consiste em uma unidade de energia composta por dois conjuntos de baterias e um ultracapacitor,
+conectados a um barramento CC por conversores que operam em modo de condução contínua
+e uma carga $R$, como indicado na Figura~\ref{fig:diagrama}.
 
 \begin{figure}[!htb]
     \centering
@@ -10,16 +12,26 @@ O sistema que foi projetado consiste em uma unidade de energia composta por dois
     \label{fig:diagrama}
 \end{figure}
 
-Para o chaveamento de cada par de transistores (3 pares), foram implementados os sinais de PWM, sendo que a condução de um par se comporta de forma complementar entre si, ou seja, quando um transistor está conduzindo, o outro está desligado, tendo ciclos de trabalho $d_b$, $d_{pv}$ e $d_c$ para o par do conversor de bateria de primeira vida, segunda vida e ultracapacitor, respectivamente.
+Para o chaveamento de cada par de transistores (3 pares), foram implementados os sinais de PWM, sendo que a condução de 
+um par se comporta de forma complementar entre si, ou seja, quando um transistor
+está conduzindo, o outro está desligado, tendo ciclos de trabalho $d_b$, $d_{pv}$ e $d_c$ 
+para o par do conversor de bateria de primeira vida, segunda vida e ultracapacitor, respectivamente.
 
-Para o projeto do sistema, deve-se determinar todos os circuitos além dos comportamentos de tensão e corrente sobre os elementos L e C e, portanto, projetar os indutores e capacitores para que a ondulação seja inferior a 10\% da corrente nos indutores e a 20\% da tensão nos capacitores, para uma determinada potência.
+Para o projeto do sistema, deve-se determinar todos os circuitos além dos
+comportamentos de tensão e corrente sobre os elementos L e C e, portanto,
+projetar os indutores e capacitores para que a ondulação seja inferior a 10\% da corrente nos indutores e a 20\%
+da tensão nos capacitores, para uma determinada potência.
 
-Após isso, deve-se determinar o modelo de espaço de estados do sistema, validá-lo com simulações e implementar a dupla malha de controle pedida: PI na corrente de cada indutor e \textit{droop} na tensão do capacitor de saída.
+Após isso, deve-se determinar o modelo de espaço de estados do sistema,
+validá-lo com simulações e implementar a dupla malha de controle pedida: 
+PI na corrente de cada indutor e \textit{droop} na tensão do capacitor de saída.
 
-Por fim deve-se calcular o comportamento da resposta em frequência da impedância vista pela carga e o comportamento dos autovalores, evidenciando a influência do controle sobre a impedância e sobre a estabilidade.
+Por fim, necessita-se do calculo do comportamento da resposta em frequência da impedância 
+vista pela carga e do comportamento dos autovalores, evidenciando a influência do controle
+sobre a impedância e sobre a estabilidade.
 
 \subsection{Parâmetros e escopo do projeto}
-Foram considerados alguns valores de parâmetros para o projeto do sistema, indicados pela Tabela~\ref{tab:parametros}:
+Foram considerados alguns valores de parâmetros para o projeto do sistema, sendo eles indicados pela Tabela~\ref{tab:parametros}:
 
 \begin{table}[!htb]
     \caption{Parâmetros adotados para o projeto demonstrativo}

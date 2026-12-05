@@ -1,7 +1,7 @@
 \section*{Apêndice A: Complementos}
 \label{ap:complementos}
 
-As Figuras~\ref{fig:ap_indutores}--\ref{fig:ap_cdc}, obtidas no Simulink em malha aberta (razões cíclicas fixas), em $t=35$ ms, durante o transitório de partida, complementam a Figura~\ref{fig:ondas} com as grandezas sobre L e C pedidas no item (a).
+As Figuras~\ref{fig:ap_indutores}--\ref{fig:ap_cdc}, obtidas no Simulink em malha aberta (razões cíclicas fixas), em $t=35$ ms, durante o transitório de partida, complementam a Figura~\ref{fig:ondas}.
 
 A Tabela~\ref{tab:simulados} traz os valores em regime periódico obtidos pela simulação das equações chaveadas \eqref{eq:chav} para os casos 1 a 4, que reproduzem a Tabela~\ref{tab:esperado}; a maior diferença é $\Delta V_{dc}=0{,}394$ V no caso 4, contra 0,40 V em \eqref{eq:dv_caso4}, que despreza a ondulação das correntes.
 
@@ -21,9 +21,6 @@ Caso & $V_{dc}$ [V] & $I_k$ [A] & $\Delta i_k$ [A] & $\Delta V_{dc}$ [V] \\
 4 & 400,0 & (20; 0; 16)$^{\dagger}$ & (1,471; 0,987; 0,781) & 0,394 \\
 \bottomrule
 \end{tabular}
-
-\vspace{2pt}
-\parbox{\columnwidth}{\scriptsize $^{\dagger}$Partilha fixada pela condição inicial, pois não é única com razões cíclicas fixas (autovalor nulo). Caso 3 com $v_c$ quase-estacionário.}
 \end{table}
 
 \begin{figure}[H]
