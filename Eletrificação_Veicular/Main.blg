@@ -1,17 +1,17 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'Main.blg'
-[291] biber-MSWIN64:342> INFO - === 
-[406] Biber.pm:421> INFO - Reading 'Main.bcf'
-[548] Biber.pm:1002> INFO - Found 4 citekeys in bib section 0
-[573] Biber.pm:4487> INFO - Processing section 0
-[600] Biber.pm:4678> INFO - Looking for bibtex file 'relatorio.bib' for section 0
-[690] bibtex.pm:1713> INFO - LaTeX decoding ...
-[781] bibtex.pm:1519> INFO - Found BibTeX data source 'relatorio.bib'
-[897] UCollate.pm:68> INFO - Overriding locale 'pt-PT' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[897] UCollate.pm:68> INFO - Overriding locale 'pt-PT' defaults 'variable = shifted' with 'variable = non-ignorable'
-[897] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'pt-PT'
-[897] Biber.pm:4313> INFO - No sort tailoring available for locale 'pt-PT'
-[903] bbl.pm:676> INFO - Writing 'Main.bbl' with encoding 'UTF-8'
-[908] bbl.pm:779> INFO - Output to Main.bbl
-[909] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\Samsung\AppData\Local\Temp\biber_tmp_GQ8g\9c861efd01cfc42b1a2f990a43fa3e36_34400.utf8, line 35, warning: 1 characters of junk seen at toplevel
-[910] Biber.pm:134> INFO - WARNINGS: 1
+[225] biber-MSWIN64:342> INFO - === 
+[313] Biber.pm:421> INFO - Reading 'Main.bcf'
+[489] Biber.pm:1002> INFO - Found 4 citekeys in bib section 0
+[506] Biber.pm:4487> INFO - Processing section 0
+[523] Biber.pm:4678> INFO - Looking for bibtex file 'relatorio.bib' for section 0
+[626] bibtex.pm:1713> INFO - LaTeX decoding ...
+[704] bibtex.pm:1519> INFO - Found BibTeX data source 'relatorio.bib'
+[790] UCollate.pm:68> INFO - Overriding locale 'pt-PT' defaults 'variable = shifted' with 'variable = non-ignorable'
+[790] UCollate.pm:68> INFO - Overriding locale 'pt-PT' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[790] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'pt-PT'
+[790] Biber.pm:4313> INFO - No sort tailoring available for locale 'pt-PT'
+[794] bbl.pm:676> INFO - Writing 'Main.bbl' with encoding 'UTF-8'
+[799] bbl.pm:779> INFO - Output to Main.bbl
+[799] Biber.pm:132> WARN - BibTeX subsystem: C:\Users\vitor\AppData\Local\Temp\biber_tmp_eyIG\9c861efd01cfc42b1a2f990a43fa3e36_37884.utf8, line 35, warning: 1 characters of junk seen at toplevel
+[799] Biber.pm:134> INFO - WARNINGS: 1

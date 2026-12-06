@@ -1,6 +1,6 @@
 function dx = equacoes(x, u, R, prm)
-% Equacoes de estado do item c). x = [ib; ic; ipv; vdc; vc]
-% u = q (0/1, chave inferior ligada) na etapa 2, ou d na etapa 3
+%x = [ib; ic; ipv; vdc; vc]
+% u = q (0/1, chave inferior ligada) 
 Vb = prm(1); Vpv = prm(2); L = [prm(3); prm(4); prm(5)];
 Cdc = prm(6); C = prm(7);
 a  = 1 - double(u(:));

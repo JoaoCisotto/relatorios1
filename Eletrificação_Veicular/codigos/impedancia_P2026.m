@@ -1,23 +1,17 @@
 function r = impedancia_P2026
-% IMPEDANCIA_P2026  Impedancia/admitancia vista pela carga e autovalores,
-% com razoes ciclicas fixas (malha aberta) e com PI + droop (malha fechada).
-%
-% Malha aberta (5 estados): x = [ib ic ipv vdc vc], matriz A(d0) de (24).
-% Malha fechada (8 estados): x = [ib ic ipv vdc vc xi_b xi_c xi_pv], com
-% A_cl montada pelos blocos A11, A12 e A21 da Secao V-C.
-% Em ambos os casos, Z(s) = -Cv (sI - A)^-1 Bl, com Bl = -1/Cdc na linha
-% de vdc (corrente incremental extraida do barramento).
-%
-% Saida r: autovalores, frequencia natural e amortecimento, |Z| nas
-% frequencias da Tabela X e a resposta em frequencia (r.f, r.Zab, r.Zcl).
-% Tambem desenha o modulo/fase de Z (Figura 11) e o mapa de autovalores
-% (Figura 12).
 
 evalin('base', 'init_P2026_droop');
 P = @(nome) evalin('base', nome);
-Vb = P('Vb');  Vpv = P('Vpv');  Vc = P('Vc0');  Vdc = P('Vdc0');  R = P('R');
-L  = [P('Lb') P('Lc') P('Lpv')];  Cdc = P('Cdc');  C = P('C');
-Kp = [P('Kp_b') P('Kp_c') P('Kp_pv')];  Ki = [P('Ki_b') P('Ki_c') P('Ki_pv')];
+Vb = P('Vb'); 
+Vpv = P('Vpv');
+Vc = P('Vc0'); 
+Vdc = P('Vdc0'); 
+R = P('R');
+L  = [P('Lb') P('Lc') P('Lpv')];
+Cdc = P('Cdc');
+C = P('C');
+Kp = [P('Kp_b') P('Kp_c') P('Kp_pv')];
+Ki = [P('Ki_b') P('Ki_c') P('Ki_pv')];
 rk = [P('rb') P('rc') P('rpv')];                 % ordem [b c pv]
 
 % ponto de operacao nominal
@@ -65,14 +59,16 @@ r.tabela = [ftab.' abs(Z(Aab, ftab)).' abs(Z(Acl, ftab)).'];
 fprintf('f [Hz]   |Z| aberta [ohm]   |Z| fechada [ohm]\n');
 fprintf('%6g   %12.4f   %14.4f\n', r.tabela.');
 
-% conferencia com a expressao analitica (61): Zcl(0) = 0,5405 ohm
+% conferencia com a expressao analitica 
 Zan = @(s) 1000*(s.^2 + 8884.4*s + 39.48e6)./(s.^3 + 5768.3*s.^2 + 41.62e6*s + 73.04e9);
 fprintf('Zcl(0): numerico = %.4f ohm, analitico = %.4f ohm\n', abs(Z(Acl, 1e-6)), Zan(0));
 
 % resposta em frequencia (admitancia: Y = 1/Z)
 r.f   = logspace(-1, 4, 2000);
-r.Zab = Z(Aab, r.f);   r.Zcl = Z(Acl, r.f);
-r.Yab = 1./r.Zab;      r.Ycl = 1./r.Zcl;
+r.Zab = Z(Aab, r.f);  
+r.Zcl = Z(Acl, r.f);
+r.Yab = 1./r.Zab;
+r.Ycl = 1./r.Zcl;
 
 %% Figura 11: modulo e fase de Z (a admitancia Y = 1/Z e' o espelho em dB)
 figure('Color', 'w');
