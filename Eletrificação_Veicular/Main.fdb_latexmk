@@ -1,17 +1,17 @@
 # Fdb version 4
-["biber Main"] 1796563376.92503 "Main.bcf" "Main.bbl" "Main" 1796564036.52774 0
-  "Main.bcf" 1796564034 108052 9850089e1f6b7fd49d594e4c4e7dc2d5 "xelatex"
+["biber Main"] 1796565456.87453 "Main.bcf" "Main.bbl" "Main" 1796566288.53159 0
+  "Main.bcf" 1796566287 108052 9850089e1f6b7fd49d594e4c4e7dc2d5 "xelatex"
   "relatorio.bib" 1796563369 16781 c29c28ce41d319a17564cd8937016849 ""
   (generated)
   "Main.bbl"
   "Main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1796564035.29105 "Main.xdv" "Main.pdf" "Main" 1796564036.54723 0
-  "Main.xdv" 1796564034 210972 a29caaa676cd3d10d715a7e24f1bb95a "xelatex"
+["xdvipdfmx"] 1796566287.36587 "Main.xdv" "Main.pdf" "Main" 1796566288.54702 0
+  "Main.xdv" 1796566287 210288 8d196abd3193942bb267035870d8af69 "xelatex"
   (generated)
   "Main.pdf"
   (rewritten before read)
-["xelatex"] 1796564031.45921 "c:/Users/vitor/OneDrive/USP/8_Semestre/relatorios/relatorios1/Eletrificação_Veicular/Main.tex" "Main.xdv" "Main" 1796564036.52833 0
+["xelatex"] 1796566283.92257 "c:/Users/vitor/OneDrive/USP/8_Semestre/relatorios/relatorios1/Eletrificação_Veicular/Main.tex" "Main.xdv" "Main" 1796566288.53207 0
   "C:/Users/vitor/AppData/Local/MiKTeX/miktex/data/le/xetex/xelatex.fmt" 1771006504 27177090 166a7325982ccbd5242c62deadf8cc2e ""
   "C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/tfm/adobe/helvetic/phvr8t.tfm" 1136783054 7040 b2bd27e2bfe6f6948cbc3239cae7444f ""
   "C:/Users/vitor/AppData/Local/Programs/MiKTeX/fonts/tfm/adobe/times/ptmr8t.tfm" 1136783054 6672 e3ab9e37e925f3045c9005e6d1473d56 ""
@@ -228,18 +228,18 @@
   "C:/Users/vitor/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "Capitulos/anexos.tex" 1796563369 2445 d2038b4ec33b2e8ba0b92597616ef865 ""
   "Capitulos/apendice_codigos.tex" 1796563369 2204 9011da3cf1a55761b732d5d99b501fd9 ""
-  "Capitulos/circuitos_analisados.tex" 1796563369 7066 271ee065717dc4b640e0f742eaae2c14 ""
+  "Capitulos/circuitos_analisados.tex" 1796564244 7080 eaff7c18b8ac5d1474dbe5195e8b0ad9 ""
   "Capitulos/conclusoes.tex" 1796563369 1147 6a593dcea3f8d335eb07bdec1b22ea50 ""
-  "Capitulos/definicao_problema.tex" 1796563369 22680 ff6832a7d9b6a73805b20a45dcc7d576 ""
+  "Capitulos/definicao_problema.tex" 1796565435 22045 e55f4de64fa25bcad998ff856bc48d71 ""
   "Capitulos/implementacao_simulink.tex" 1796563369 1229 1a6afe456d3cfd449dcd050d5a233f67 ""
   "Capitulos/introducao.tex" 1796563369 2438 ff104b7cdc7ef93a8feed36acb0751c7 ""
   "Capitulos/macros.tex" 1795434378 652 026603187696d919345f099830589847 ""
-  "Capitulos/resultados_implementacao.tex" 1796563369 21795 43c6644730a8b736ce07d418a6f6e91e ""
-  "Main.aux" 1796564034 11505 ca6b783ba71e59b3c57b8b03b90f93df "xelatex"
-  "Main.bbl" 1796563381 7072 7f9a3d74e2c61a935288f26e758c3bf0 "biber Main"
-  "Main.run.xml" 1796564034 2439 94962327f523d1a9a7610f8845bd8f15 "xelatex"
-  "Main.tex" 1796563369 3568 301393d3e7b07568f73b2055977b284f ""
-  "c:/Users/vitor/OneDrive/USP/8_Semestre/relatorios/relatorios1/Eletrificação_Veicular/Main.tex" 1796563369 3568 301393d3e7b07568f73b2055977b284f ""
+  "Capitulos/resultados_implementacao.tex" 1796566279 21723 77111a12ab88bac6c760fb490e176b9f ""
+  "Main.aux" 1796566287 11588 0cd2956da706034de5e2fcfee3605456 "xelatex"
+  "Main.bbl" 1796565460 7072 7f9a3d74e2c61a935288f26e758c3bf0 "biber Main"
+  "Main.run.xml" 1796566287 2439 94962327f523d1a9a7610f8845bd8f15 "xelatex"
+  "Main.tex" 1796565451 3568 301393d3e7b07568f73b2055977b284f ""
+  "c:/Users/vitor/OneDrive/USP/8_Semestre/relatorios/relatorios1/Eletrificação_Veicular/Main.tex" 1796565451 3568 301393d3e7b07568f73b2055977b284f ""
   "codigos/droop.m" 1796563536 747 d6b19757bb2d848a0a7157bd087eaa03 ""
   "codigos/equacoes.m" 1796563589 391 42e559b96f81bdf9dfca85643999773d ""
   "codigos/feedforward.m" 1796563369 95 b518d1ae694665d0ef588c80c118fcdb ""

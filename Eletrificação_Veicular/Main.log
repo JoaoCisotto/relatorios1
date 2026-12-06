@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.1) (preloaded format=xelatex 2026.2.13)  6 DEC 2026 10:33
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.1) (preloaded format=xelatex 2026.2.13)  6 DEC 2026 11:11
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -993,16 +993,21 @@ File: ./images/fig_oito_estados.pdf Graphic file (type pdf)
 <use ./images/fig_oito_estados.pdf, page 1>
 File: ./images/fig_oito_estados.pdf Graphic file (type pdf)
 <use ./images/fig_oito_estados.pdf, page 2>
- [3] [4]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 152.
+ [3]
+Underfull \hbox (badness 1881) in paragraph at lines 61--62
+[]\T1/lmr/m/n/10 Na equa-ção an-te-rior, a úl-tima igual-dade é quase-
+ []
 
-Underfull \hbox (badness 4726) in paragraph at lines 168--169
+[4]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9> on input line 161.
+
+Underfull \hbox (badness 4726) in paragraph at lines 177--178
 \T1/lmr/m/n/10 ener-gia (três in-du-to-res e dois ca-pa-ci-to-res) e, por-
  []
 
 
-Underfull \hbox (badness 1874) in paragraph at lines 168--169
+Underfull \hbox (badness 1874) in paragraph at lines 177--178
 \T1/lmr/m/n/10 tanto, cinco va-ri-á-veis de es-tado, reu-ni-das em $\OT1/lmr/bx/n/10 x \OT1/lmr/m/n/10 =
  []
 
@@ -1031,7 +1036,7 @@ File: ./images/fig09_com_controle_sinais.pdf Graphic file (type pdf)
  [9] [10]
 File: ./images/fig10_impedancia.pdf Graphic file (type pdf)
 <use ./images/fig10_impedancia.pdf>
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 250.
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 266.
  (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
@@ -1039,7 +1044,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 250.
+LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 266.
  (C:\Users\vitor\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1108,12 +1113,12 @@ Package logreq Info: Writing requests to 'Main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 29961 strings out of 402982
- 580124 string characters out of 5448473
- 2334501 words of memory out of 5000000
- 58163 multiletter control sequences out of 15000+600000
+ 29963 strings out of 402982
+ 580139 string characters out of 5448473
+ 2334550 words of memory out of 5000000
+ 58165 multiletter control sequences out of 15000+600000
  838845 words of font info for 140 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  84i,19n,94p,1825b,4834s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Main.xdv (18 pages, 210972 bytes).
+Output written on Main.xdv (18 pages, 210288 bytes).
