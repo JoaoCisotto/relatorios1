@@ -1,10 +1,10 @@
 function [ib_ref, ipv_ref, ic_ref, Jstar, vdc_ref] = droop(vdc, vc, iR)
 
-V0b  = 420;   % bateria 1a vida: 20 A em vdc = 400 V
+V0b  = 420;   %bateria 1a vida: 20 A em vdc = 400 V
 rb  = 1.00;   
-V0pv = 420;   % bateria 2a vida: 16 A em vdc = 400 V
+V0pv = 420;   %bateria 2a vida: 16 A em vdc = 400 V
 rpv = 1.25;   
-V0c  = 400;   % ultracapacitor: 0 A em 400 V; atua se vdc < 400 V
+V0c  = 400;   %ultracapacitor: 0 A em 400 V; atua se vdc < 400 V
 rc  = 1.00;   
 Vb   = 200;   %tensoes das baterias 
 Vpv = 250;    

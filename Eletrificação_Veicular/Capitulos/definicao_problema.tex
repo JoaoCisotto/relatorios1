@@ -13,7 +13,7 @@ v_{L_{pv}}&=V_{pv}-\alpha_{pv} v_{dc}.\nonumber
 
 Outrossim, o circuito permite 8 estados e todos estão listados na Tabela~\ref{tab:estados}.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Topologias de condução ($s_bs_cs_{pv}$)}
 \label{tab:estados}
@@ -37,14 +37,14 @@ $s_bs_cs_{pv}$ & Chaves ON & Braços no barramento & $C_{dc}\dot v_{dc}$ \\
 
 Os circuitos equivalentes dos oito estados são apresentados na Figura~\ref{fig:oito_estados}; nela, as chaves são representadas como ideais (fechadas em traço preto e abertas em cinza). Com a chave inferior fechada ($s_k=1$), a fonte e o indutor do ramo formam uma malha isolada do barramento, e o indutor é carregado por $V_k$; com a chave superior fechada ($s_k=0$), o ramo é conectado ao nó de $C_{dc}$ e $R$ e sua corrente passa a compor $C_{dc}\dot v_{dc}$, conforme a última coluna da Tabela~\ref{tab:estados}. No estado 111, portanto, o capacitor $C_{dc}$ alimenta sozinho a carga, enquanto no estado 000 os três ramos entregam corrente ao barramento.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth,page=1]{fig_oito_estados.pdf}
 \caption{Circuitos equivalentes dos oito estados de condução ($s_bs_cs_{pv}$): estados (a) a (d).}
 \label{fig:oito_estados}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \ContinuedFloat
 \centering
 \includegraphics[width=\columnwidth,page=2]{fig_oito_estados.pdf}
@@ -257,7 +257,7 @@ em que $\mathbf B_d$, formada pelos coeficientes de $\hat d_k$, e $\mathbf B_\el
 \end{equation}
 \endgroup
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{fig02_formas_onda.pdf}
 \caption{Comandos das chaves inferiores, correntes nos indutores e tensão do barramento em três períodos PWM.}
@@ -268,7 +268,7 @@ em que $\mathbf B_d$, formada pelos coeficientes de $\hat d_k$, e $\mathbf B_\el
 \label{sec:desenvolvimento_droop}
 A estratégia de controle adotada para o circuito é a apresentada a seguir: nela, há uma malha interna PI na corrente de cada indutor e uma malha externa de \textit{droop} na tensão do capacitor de saída, conforme a Figura~\ref{fig:blocos}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{\columnwidth}{!}{%
 \begin{tikzpicture}[

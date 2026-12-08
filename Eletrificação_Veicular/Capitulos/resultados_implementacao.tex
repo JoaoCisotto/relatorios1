@@ -33,14 +33,14 @@ e_{RMS}&=\sqrt{\frac1{N_t}\sum_n\big(\bar x^{(1)}[n]-x^{(3)}[n]\big)^2}.
 
 No caso sem o controle droop, as razões cíclicas calculadas, $d_b=0{,}5$, $d_c=0{,}25$ e $d_{pv}=0{,}375$, são mantidas constantes, a resistência de carga vale $20~\Omega$ e a simulação parte da condição inicial $\mathbf{x}(0)=(0~\mathrm{A},\,0~\mathrm{A},\,0~\mathrm{A},\,400~\mathrm{V},\,300~\mathrm{V})$. A janela de simulação é de $0{,}45$ s. Como não há regulação da tensão do barramento, $v_{dc}$ apresenta oscilações decorrentes da dinâmica dos indutores e do capacitor $C_{dc}$, enquanto as correntes dos indutores evoluem livremente, sem uma ação de controle que promova sua estabilização. A Figura~\ref{fig:equiv1} apresenta a comparação entre as etapas de simulação, enquanto a Figura~\ref{fig:scope1} apresenta os sinais originais registrados no \textit{Scope}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{fig06_sem_controle_etapas.pdf}
 \caption{Sem controle: circuito (etapa 1), equações chaveadas (etapa 2), média por período e modelo médio (etapa 3) para $i_b$, $i_c$ e $v_{dc}$.}
 \label{fig:equiv1}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{fig07_sem_controle_scope.pdf}
 \caption{Sem controle: sinais do \textit{Scope} ($v_{dc}$, correntes dos indutores e $v_c$).}
@@ -49,14 +49,14 @@ No caso sem o controle droop, as razões cíclicas calculadas, $d_b=0{,}5$, $d_c
 
 Já a simulação com o controle droopparte do mesmo $\mathbf{x}(0)$. Na partida, com os indutores descarregados, as razões cíclicas saturam brevemente; as correntes chegam às referências do \textit{droop} em cerca de 3 ms, com $v_{dc}$ entre 390 V e 405 V nesse intervalo, e o sistema atinge (20; 0; 16) A e 400 V bem antes do degrau. Em $t=0{,}1$ s, a resistência de carga passa de $20~\Omega$ para $16~\Omega$; a queda de $v_{dc}$ eleva, por \eqref{eq:droop}, as referências das três correntes, e a tensão se acomoda em cerca de 2 ms no valor previsto por \eqref{eq:balanco_droop}, $V_f=397{,}33$ V, com $(I_b,I_c,I_{pv})=(22{,}7;\,2{,}7;\,18{,}1)$ A. Como o ultracapacitor passa a fornecer corrente em regime, $v_c$ decresce de 300 V para cerca de 290,6 V até $t=0{,}45$ s. A Figura~\ref{fig:equiv2} apresenta a comparação entre as etapas de simulação, e a Figura~\ref{fig:scope2} mostra $v_{dc}$, a tensão de regime indicada pela característica \textit{droop}, as correntes dos indutores e $v_c$.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{fig08_com_controle_etapas.pdf}
 \caption{Com controle: circuito (etapa 1), equações chaveadas (etapa 2), média por período e modelo médio (etapa 3) para $i_b$, $i_c$, $i_{pv}$ e $v_{dc}$.}
 \label{fig:equiv2}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{fig09_com_controle_sinais.pdf}
 \caption{Com controle: $v_{dc}$, tensão de regime do \textit{droop} ($v_{dc}^{\star}$), correntes dos indutores e $v_c$.}
@@ -315,7 +315,7 @@ $0$ & -- & -- & energia de $C$ ($v_c$)\\
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{fig11_autovalores.pdf}
 \caption{Autovalores dos modelos linearizados em malha aberta (5 estados) e fechada (8 estados).}

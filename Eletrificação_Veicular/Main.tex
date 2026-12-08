@@ -1,3 +1,7 @@
+% !TEX program = pdflatex
+\RequirePackage{silence}
+\WarningFilter{caption}{Unknown document class}
+\WarningFilter{gensymb}{Not defining}
 \documentclass[conference]{IEEEtran}
 
 % ---------- Pacotes ----------
@@ -54,6 +58,25 @@
 % Não esticar as colunas até o fim da página (evita espaços em branco
 % entre parágrafos e equações quando há figuras fixas com [H])
 \raggedbottom
+
+% Posicionamento de figuras/tabelas: permite floats maiores no topo/base
+% da coluna e menos texto mínimo por coluna, reduzindo espaços em branco
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+% Páginas só de figuras começam no topo (em vez de centralizadas)
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@dblfptop}{0pt}
+\makeatother
+% Impede que uma figura "atravesse" para a seção seguinte (mantém a ordem)
+\usepackage[section]{placeins}
 
 \begin{document}
 

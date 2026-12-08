@@ -16,7 +16,7 @@ rk = [P('rb') P('rc') P('rpv')];                 % ordem [b c pv]
 
 % ponto de operacao nominal
 Vk = [Vb Vc Vpv];                                % tensoes das fontes
-Ik = [20 0 16];                                  % correntes [A]
+Ik = [20 0 16];                                  % correntes 
 al = Vk/Vdc;                                     % alpha_k = 1 - D_k
 
 %% Malha aberta: A(d0) de (24)
